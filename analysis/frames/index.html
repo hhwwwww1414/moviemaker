@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Референсы · 5 701 кадр</title>
+<style>
+*{box-sizing:border-box}body{max-width:950px;margin:36px auto;padding:0 20px;background:#f7f6f0;color:#171c1d;font:17px/1.44 -apple-system,system-ui,sans-serif}
+h1{font-size:clamp(36px,6vw,66px);letter-spacing:-.05em;line-height:1;margin:10px 0 24px}main{display:grid;grid-template-columns: minmax(160px,286px) 1fr;gap:26px;margin:24px 0}
+a{color:#145c56;text-underline-offset:.2em}nav{display:flex;flex-wrap:wrap;gap:14px}
+button,select{font:inherit;background:#fff;color:inherit;border:1px solid #bec4bc;border-radius:6px;padding:.4em .65em;cursor:pointer}
+select{max-width:100%}#pic{background-color:#222;background-repeat:no-repeat;align-self:start;outline:1px solid #cad0c8}
+#clock{font-weight:700;font-size:23px;font-variant-numeric:tabular-nums}input{width:100%;margin:16px 0;accent-color:#287365}
+small{display:block;color:#54615c;font-size:14px}blockquote{margin:16px 0 24px;padding-left:14px;border-left:3px solid #247074;font-size:1.16em}
+#info{margin-top:20px}#row{display:flex;gap:10px;flex-wrap:wrap}#beat{display:block;width:100%;margin-top:14px}
+@media(max-width:640px){main{grid-template-columns:120px minmax(0,1fr);gap:14px;font-size:14px}body{font-size:15px;margin-top:18px}#clock{font-size:18px}}
+</style>
+<small>STUDIO &nbsp; / &nbsp; 6 ИСТОЧНИКОВ &nbsp; / &nbsp; 5 701 КАДР</small>
+<h1>Покадровый разбор</h1>
+<select id="clip" aria-label="Ролик"></select>
+<select id="beat" aria-label="Перейти к событию"></select>
+<main>
+<div id="pic" role="img" aria-label="Кадр из видео"></div>
+<div>
+<div id="clock"></div>
+<small id="stats"></small>
+<input type="range" min="0" step="1" value="0" id="pos" aria-label="Кадр">
+<div id="row"><button id="prev">← Кадр</button><button id="next">Кадр →</button></div>
+<small id="info">В КАДРЕ</small><p id="action"></p>
+<small>РЕПЛИКА</small><blockquote id="spoken"></blockquote>
+<nav><a id="src">Оригинал</a><a id="sample">Примеры</a><a id="sheet">По секундам</a><a id="atlas">По кадрам</a><a id="csv">Метрики</a></nav>
+</div></main>
+<p>Стрелки переключают по кадру. Описание относится ко всему выбранному эпизоду. В миниатюре видна фаза движения. Для мелких деталей откройте оригинал.</p>
+<nav><a href="README.md">Выводы</a><a href="overview.jpg">Обзор</a><a href="beats.csv">События</a><a href="../speech/TRANSCRIPTS.md">Речь</a></nav>
+<script src="data.js"></script>
+<script>
+const el=id=>document.getElementById(id), picker=el('clip'), beat=el('beat'), pos=el('pos'), pic=el('pic')
+for(const d of clips)picker.add(new Option(d.id+' · '+d.title,d.id))
+let d
+function paint(){
+ const n=Number(pos.value), t=n/d.fps, k=n%100, [w,h]=d.tile, ratio=pic.clientWidth/w
+ const path=d.id+'/atlas/'+String(Math.floor(n/100)).padStart(3,'0')+'.jpg'
+ pic.style.height=ratio*h+'px'
+ const full=d.id==='01'&&[493,600].includes(n)
+ pic.style.backgroundImage='url('+(full?'01/'+n+'.jpg':path)+')'
+ pic.style.backgroundSize=full?'100% auto':ratio*(w+4)*10+'px auto'
+ pic.style.backgroundPosition=full?'0 0':(-(k%10)*ratio*(w+4))+'px '+(-Math.floor(k/10)*ratio*(h+24))+'px'
+ el('atlas').href=path
+ el('clock').textContent='#'+n+' / '+(d.frames-1)+' · '+t.toFixed(3)+' с'
+ el('stats').textContent=d.fps+' к/с · '+d.width+' × '+d.height+' · изменилось '+d.change[n].toFixed(2)+' % пикселей'
+ const event=d.beats.filter(([f])=>f<=n).pop()
+ beat.value=event[0]
+ el('action').textContent='С '+(event[0]/d.fps).toFixed(2)+' с · '+event[1]
+ el('spoken').textContent=d.speech.find(([a,b])=>t>=a&&t<b)?.[2]||'—'
+}
+function select(){
+ d=clips[picker.selectedIndex];pos.max=d.frames-1;pos.value=0;beat.replaceChildren()
+ for(const [n,title] of d.beats)beat.add(new Option((n/d.fps).toFixed(2)+' с · '+title,n))
+ el('src').href='../../learn/'+encodeURIComponent(d.source)
+ el('sheet').href=d.id+'/seconds.jpg';el('sample').href=d.id+'/examples.jpg';el('csv').href=d.id+'/frames.csv'
+ paint()
+}
+function step(n){pos.value=Number(pos.value)+n;paint()}
+el('prev').onclick=()=>step(-1);el('next').onclick=()=>step(1)
+pos.oninput=paint;beat.onchange=()=>{pos.value=beat.value;paint();pos.focus()};picker.onchange=()=>{select();pos.focus()}
+addEventListener('keydown',e=>{if(['SELECT','INPUT'].includes(e.target.tagName))return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}})
+addEventListener('resize',paint);select()
+</script></html>

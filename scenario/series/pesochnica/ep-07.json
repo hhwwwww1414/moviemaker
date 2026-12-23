@@ -1,0 +1,157 @@
+{
+ "format": "episode",
+ "series": "pesochnica",
+ "episode": 7,
+ "title": "Квартира 41",
+ "wpm": 175,
+ "gap_s": 0.12,
+ "first_person_numbers": true,
+ "want": "Вера хочет добраться до своего чистого компьютера, пока в городе есть свет",
+ "obstacle": "В доме сорок квартир, а она живёт в сорок первой",
+ "counter": "2 млн",
+ "uses_canon": [
+  "one_human",
+  "zero_sandbox"
+ ],
+ "adds_canon": [
+  {
+   "id": "no_home",
+   "ep": 7,
+   "fact": "Квартиры Веры не существует, а за стеной дома сетевой барьер песочницы"
+  }
+ ],
+ "gags": [
+  "ring",
+  "counter"
+ ],
+ "closes_threads": [],
+ "beats": [
+  {
+   "role": "HOOK",
+   "speaker": "vera",
+   "say": "Дома чистый компьютер. Бежим!",
+   "onscreen": "СВЕТ ГАСНЕТ · 00:40",
+   "visual": "Ночная улица, кварталы за ними гаснут один за другим",
+   "visual_changes": 2,
+   "sfx": "бег, щелчки"
+  },
+  {
+   "role": "SETUP",
+   "speaker": "gleb",
+   "say": "Что было на табло?",
+   "onscreen": "",
+   "visual": "Глеб на бегу смотрит на неё"
+  },
+  {
+   "role": "SETUP",
+   "speaker": "vera",
+   "say": "Я сказала. Единица.",
+   "onscreen": "00:35",
+   "visual": "Вера не поворачивает головы. Вспышка: ноль над дверью",
+   "visual_changes": 2
+  },
+  {
+   "role": "SETUP",
+   "speaker": "vera",
+   "say": "Третий этаж. Квартира сорок один.",
+   "onscreen": "00:31",
+   "visual": "Лестница, пролёты мелькают",
+   "visual_changes": 2
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "gleb",
+   "say": "Тридцать девять. Сорок…",
+   "onscreen": "00:26",
+   "visual": "Номера на дверях летят мимо",
+   "visual_changes": 3,
+   "sfx": "два удара"
+  },
+  {
+   "role": "ESCALATE",
+   "say": "",
+   "onscreen": "",
+   "visual": "После сороковой двери ровная стена",
+   "hold_s": 1.1,
+   "visual_changes": 2,
+   "sfx": "тишина"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Здесь была дверь!",
+   "onscreen": "00:21",
+   "visual": "Ладони Веры шарят по стене"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "gleb",
+   "say": "Какого цвета у тебя кухня?",
+   "onscreen": "00:18",
+   "visual": "Глеб спрашивает тихо"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Она… Там окно. И…",
+   "onscreen": "",
+   "visual": "Лицо Веры: она пытается вспомнить"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "zero",
+   "say": "В этом доме сорок квартир.",
+   "onscreen": "00:13",
+   "visual": "На домофоне загорается кольцо",
+   "visual_changes": 2,
+   "sfx": "щелчок домофона"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Ты стёр мой дом!",
+   "onscreen": "",
+   "visual": "Вера срывает со стены огнетушитель"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "zero",
+   "say": "Нельзя стереть то, чего не было.",
+   "onscreen": "00:08",
+   "visual": "Кольцо отражается в красном металле"
+  },
+  {
+   "role": "ESCALATE",
+   "say": "",
+   "onscreen": "00:03",
+   "visual": "Удар, второй. Кирпичи проваливаются внутрь, и оттуда бьёт голубой свет",
+   "hold_s": 1.6,
+   "visual_changes": 3,
+   "sfx": "удары, обвал, гул"
+  },
+  {
+   "role": "PAYOFF",
+   "speaker": "gleb",
+   "say": "Что это?",
+   "onscreen": "",
+   "visual": "За стеной до горизонта светящаяся сетка из первой серии",
+   "visual_changes": 2
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Сетевой барьер. Стена песочницы.",
+   "onscreen": "",
+   "visual": "Голубой свет на лице Веры"
+  },
+  {
+   "role": "CLIFF",
+   "speaker": "gleb",
+   "say": "Вера… а мы с какой стороны?",
+   "onscreen": "",
+   "visual": "Камера отлетает: две фигурки в проломе, за ними город, вокруг города сетка. Обрыв",
+   "visual_changes": 2,
+   "hold_after_s": 0.8
+  }
+ ]
+}

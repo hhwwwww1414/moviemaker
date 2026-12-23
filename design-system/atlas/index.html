@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Атлас стилей · Москва</title>
+<style>
+:root {
+  --bg:#0b0d0c; --fg:#edefe9; --muted:#a3a8a2; --line:#393e3b; --accent:#22d36b;
+  --inset:clamp(14px,3.8vw,82px); --gap:clamp(12px,1.3vw,26px);
+  font:15px/1.35 "Inter Tight","Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums; background:var(--bg); color:var(--fg);
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,p {margin:0}
+body:has(dialog[open]) {overflow:hidden}
+button,select,input,textarea,.link {
+  font:inherit; font-size:14px; color:inherit; background:transparent;
+  border:1px solid var(--line); padding:0 13px; border-radius:7px; min-height:40px;
+}
+button,.link {display:inline-flex; align-items:center; justify-content:center; font-weight:500; gap:8px; text-decoration:none}
+button,select,.link {cursor:pointer; transition:background .16s, color .16s, border-color .16s}
+button:disabled {color:#767a77; cursor:default; border-color:#2b2e2c}
+button:enabled:hover,.link:hover,select:hover {border-color:var(--fg)}
+button:enabled:active {transform:translateY(1px)}
+:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+svg {width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0}
+.primary:enabled {background:var(--accent); color:var(--bg); border-color:transparent; font-weight:650}
+.primary:enabled:hover {background:#51e790}
+.row {display:flex; align-items:center; gap:10px}
+.spread {justify-content:space-between}
+.kicker {letter-spacing:.13em; text-transform:uppercase; font-weight:600; font-size:11px; color:var(--muted)}
+.mark {display:inline-block; width:45px; height:3px; border-radius:2px; background:var(--accent); position:relative}
+.mark::after {content:""; position:absolute; right:0; top:-3px; background:var(--accent); border-radius:50%; width:9px; height:9px}
+header {padding:clamp(24px,3.4vw,70px) var(--inset) 26px; align-items:flex-end!important; flex-wrap:wrap}
+h1 {font-size:clamp(40px,4.4vw,80px); letter-spacing:-.055em; line-height:1; margin-top:12px; font-weight:650}
+#storage {padding:8px var(--inset); color:var(--accent)}
+nav {background:var(--bg); padding:10px var(--inset); border-block:1px solid var(--line); flex-wrap:wrap; position:sticky; top:0; z-index:1}
+.views {gap:clamp(14px,2vw,38px)}
+.tab {position:relative; border:none; padding:0; color:var(--muted)}
+.tab[aria-pressed=true],.tab:enabled:hover {color:var(--fg)}
+.tab[aria-pressed=true]::after {
+  content:""; position:absolute; bottom:-11px; background:var(--accent);
+  height:3px; left:0; width:100%; animation:line .2s ease-out; transform-origin:left
+}
+@keyframes line {from {transform:scaleX(0)}}
+.tab span {font-size:12px; color:var(--muted)}
+.tab[aria-pressed=true] span {color:var(--accent)}
+.search {display:flex; position:relative; align-items:center; width:175px}
+.search svg {position:absolute; left:10px; color:var(--muted)}
+input {padding-left:34px; min-width:0; width:100%}
+input::placeholder,textarea::placeholder {color:var(--muted)}
+select {max-width:230px; background:var(--bg); text-overflow:ellipsis}
+main {padding:24px var(--inset) 80px}
+#grid {display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,222px),1fr)); gap:28px var(--gap)}
+article {min-width:0; scroll-margin-top:132px}
+.art {position:relative; display:block; width:100%; background:#181b19; padding:0; aspect-ratio:9/16; border:0; border-radius:3px; overflow:hidden}
+img {display:block; width:100%; height:100%; object-fit:contain}
+.art img {position:absolute; inset:0}
+@media (hover:hover) {.art:hover + .caption .open {color:var(--accent)}}
+.caption {align-items:center; gap:8px; padding-top:5px}
+.caption .open {text-align:left; justify-content:flex-start; align-items:baseline; min-width:0; padding:10px 0; border:none; overflow-wrap:anywhere; flex:1}
+.num {font-size:13px; font-variant-numeric:tabular-nums; color:var(--muted); font-weight:500}
+.heart {padding:0; border:0; color:var(--muted); min-width:40px; margin-right:-8px; align-self:flex-start}
+.heart svg {width:21px; height:21px}
+[aria-pressed=true]:is(.heart,#save),.heart:hover,.caption .open:hover {color:var(--accent)}
+[aria-pressed=true]:is(.heart,#save) svg {fill:currentColor}
+.flag {margin:0; font-size:12px; color:var(--accent)}
+#empty {text-align:center; color:var(--muted); padding:10vh 0}
+dialog {color:inherit; background:var(--bg); border:0; padding:0; width:100%; height:100%; max-height:100%; max-width:100%; margin:0; overscroll-behavior:contain}
+dialog::backdrop {background:#000}
+.top {padding:10px var(--inset); border-bottom:1px solid var(--line); background:var(--bg); position:sticky; top:0; z-index:1}
+.top .row {gap:6px}
+.square {width:40px; padding:0}
+#position {min-width:70px; text-align:center; color:var(--muted); font-size:13px}
+.inspector {display:grid; grid-template-columns:auto minmax(280px,345px); gap:clamp(24px,5vw,110px); align-items:center; justify-content:center; padding:16px var(--inset)}
+#large {height:calc(100dvh - 94px); width:auto; max-width:100%; min-height:350px; aspect-ratio:9/16}
+aside {max-height:calc(100dvh - 94px); overflow:auto; padding:5px}
+h2 {font-size:clamp(28px,3vw,42px); line-height:1.07; letter-spacing:-.04em; font-weight:620; margin:9px 0 12px}
+#note {font-size:15px; color:var(--muted)}
+.buttons {margin:20px 0 28px}
+#save {flex:1}
+#save[aria-pressed=true],.tags [aria-pressed=true] {border-color:var(--accent); background:#0f301f; color:var(--accent)}
+.tags {display:flex; flex-wrap:wrap; gap:7px; margin:9px 0 20px}
+.tags button {min-height:36px}
+textarea {width:100%; margin-top:7px; resize:vertical; display:block; min-height:76px; padding:10px}
+.pair {display:grid; grid-template-columns:1fr 1fr; gap:var(--gap); padding:12px var(--inset); max-width:calc((100dvh - 156px)*1.125 + 2*var(--inset) + var(--gap)); margin:auto}
+.pair select {width:100%; max-width:100%; min-width:0}
+.pair img {aspect-ratio:9/16; height:auto; margin:12px 0}
+.pair div {min-width:0}
+.pair p {color:var(--accent); font-size:13px; overflow-wrap:anywhere}
+#toast {position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--fg); padding:10px 15px; border-radius:5px; color:var(--bg); text-align:center; z-index:2}
+@media(max-width:890px) {
+  header {gap:20px}
+  nav {gap:15px!important}
+  .views {justify-content:space-between; width:100%}
+  .tab[aria-pressed=true]::after {bottom:-5px}
+  .filters {width:100%}
+  .filters>* {flex:1; min-width:0; max-width:100%}
+  #grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px) {
+  header {padding-bottom:18px}
+  .actions {width:100%}
+  .actions button {flex:1; padding-inline:5px}
+  .actions svg,.views svg,.top .mark {display:none}
+  .inspector {display:block; padding:10px 14px}
+  #large {height:55dvh; width:100%; min-height:240px; margin:0 auto 15px}
+  aside {max-height:none; overflow:visible; padding-bottom:40px}
+  .buttons {margin:12px 0 20px}
+  #note {font-size:14px}
+  h2 {margin-top:5px}
+  input,textarea,select {font-size:16px}
+  .caption,.caption .open {gap:5px}
+  .caption .open {flex-direction:column; gap:2px; font-size:14px; padding:0}
+  #grid {grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:20px}
+  .top .kicker {letter-spacing:.07em}
+  .pair {padding:12px 8px; gap:8px}
+  .pair select {font-size:14px; padding:0 5px}
+  #compare {padding-inline:7px}
+  main {padding-top:16px}
+}
+@media(max-width:380px) {
+  .top .kicker {display:none}
+  .top {justify-content:flex-end}
+  button,.tab {font-size:13px}
+  .views {gap:6px}
+}
+@media(prefers-reduced-motion:reduce) {* {transition:none!important; animation:none!important}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.9 13A5.9 5.9 0 0 1 12 4.5 5.9 5.9 0 0 1 20.1 13Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+</svg>
+<header class="row spread">
+  <div>
+    <p class="row kicker"><span class="mark"></span>Москва · Кадр 01 · 9∶16</p>
+    <h1>Атлас стилей</h1>
+  </div>
+  <div class="row actions">
+    <button id="copy" disabled><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>Копировать номера</button>
+    <button id="download" class="primary" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать JSON</button>
+  </div>
+</header>
+<p id="storage" hidden role="alert">Браузер не сохраняет выбор. Скачайте JSON до закрытия страницы.</p>
+<nav class="row spread" aria-label="Отбор стилей">
+  <div class="row views">
+    <button class="tab" id="all" aria-pressed="true">Все <span id="total"></span></button>
+    <button class="tab" id="favorites" aria-pressed="false">Избранное <span id="count"></span></button>
+    <button id="compare" disabled title="Добавьте два стиля в избранное"><svg viewBox="0 0 24 24"><path d="M3 3h7v18H3zM14 3h7v18h-7z"/></svg>Сравнить</button>
+  </div>
+  <div class="row filters">
+    <select id="family" aria-label="Группа стилей"><option value="">Все группы</option></select>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Поиск по названию или номеру" placeholder="Стиль или №"></label>
+  </div>
+</nav>
+<main>
+  <div id="grid"></div>
+  <div id="empty" role="status" hidden></div>
+</main>
+<template id="tile">
+  <article>
+    <button class="art"><img loading="lazy" decoding="async" alt=""></button>
+    <div class="caption row">
+      <button class="open"><span class="num"></span><span class="name"></span></button>
+      <button class="heart"><svg><use href="#heart"/></svg></button>
+    </div>
+    <p class="flag" hidden></p>
+  </article>
+</template>
+<dialog id="detail" aria-labelledby="name">
+  <div class="row spread top">
+    <span class="row kicker"><span class="mark"></span>Просмотр</span>
+    <div class="row">
+      <button class="square" id="prev" aria-label="Предыдущий стиль"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+      <span id="position"></span>
+      <button class="square" id="next" aria-label="Следующий стиль"><svg><use href="#arrow"/></svg></button>
+      <button class="square exit" aria-label="Закрыть" autofocus><svg><use href="#close"/></svg></button>
+    </div>
+  </div>
+  <div class="inspector">
+    <img id="large" alt="">
+    <aside>
+      <p class="kicker" id="group"></p>
+      <h2 id="name"></h2>
+      <p id="note"></p>
+      <div class="buttons row">
+        <button id="save"><svg><use href="#heart"/></svg><span></span></button>
+        <a id="source" class="link" target="_blank" rel="noopener">PNG ↗</a>
+      </div>
+      <p id="likes" class="kicker">Что понравилось</p>
+      <div class="tags" role="group" aria-labelledby="likes"></div>
+      <label class="kicker" for="comment">Заметка</label>
+      <textarea id="comment" rows="3" placeholder="Что сохранить или изменить?"></textarea>
+    </aside>
+  </div>
+</dialog>
+<dialog id="duo" aria-labelledby="duoTitle">
+  <div class="row spread top">
+    <span class="row kicker" id="duoTitle"><span class="mark"></span>Сравнение</span>
+    <button class="square exit" aria-label="Закрыть" autofocus><svg><use href="#close"/></svg></button>
+  </div>
+  <div class="pair">
+    <div><select aria-label="Слева"></select><img alt=""><p></p></div>
+    <div><select aria-label="Справа"></select><img alt=""><p></p></div>
+  </div>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script src="catalog.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const number = ({id}) => String(id).padStart(2, '0');
+  const png = item => 'renders/' + number(item) + '.png';
+  const catalog = window.CATALOG || [];
+  const tags = ['Герой', 'Машина', 'Город', 'Цвет', 'Техника'];
+  const key = 'studio.moscow.atlas.v1';
+  let data = {};
+  try { data = JSON.parse(localStorage.getItem(key)) || {}; }
+  catch { $('storage').hidden = false; }
+  const prefs = item => data[item.id] ??= { favorite:false, likes:[], comment:'' };
+  const favorites = () => catalog.filter(item => prefs(item).favorite);
+  const haveData = item => {
+    const p = prefs(item);
+    return p.favorite || p.likes.length || p.comment.trim();
+  };
+  let onlyFavorites = false, visible = [], sequence = [], current, timer;
+  const tiles = new Map();
+  function applyState(item) {
+    const tile = tiles.get(item), p = prefs(item);
+    const heart = tile.querySelector('.heart');
+    const action = p.favorite ? 'Из избранного' : 'В избранное';
+    heart.title = action;
+    heart.setAttribute('aria-label', action + ' · ' + item.name);
+    heart.setAttribute('aria-pressed', p.favorite);
+    const flag = tile.querySelector('.flag');
+    flag.textContent = [...p.likes, ...(p.comment.trim() ? ['Заметка'] : [])].join(' · ');
+    flag.hidden = !flag.textContent;
+    if (item === current) {
+      $('save').querySelector('span').textContent = p.favorite ? 'В избранном' : 'В избранное';
+      $('save').setAttribute('aria-pressed', p.favorite);
+      document.querySelectorAll('.tags button').forEach(button => {
+        button.setAttribute('aria-pressed', p.likes.includes(button.textContent));
+      });
+    }
+  }
+  function counts() {
+    const n = favorites().length;
+    $('count').textContent = n;
+    $('total').textContent = catalog.length;
+    $('copy').disabled = n === 0;
+    $('download').disabled = !catalog.some(haveData);
+    $('compare').disabled = n < 2;
+    $('compare').title = n < 2 ? 'Добавьте два стиля в избранное' : 'Сравнить избранные стили';
+  }
+  function update(item) {
+    try { localStorage.setItem(key,JSON.stringify(data)); }
+    catch { $('storage').hidden = false; }
+    applyState(item);
+    counts();
+    if (onlyFavorites) filter();
+  }
+  function toggle(item) {
+    prefs(item).favorite = !prefs(item).favorite;
+    update(item);
+  }
+  function filter(reset = false) {
+    const q = $('query').value.toLowerCase().replace(/^№/, '').trim();
+    const family = $('family').value;
+    visible = catalog.filter(item => {
+      const found = /^\d+$/.test(q) ? Number(q) === Number(item.id)
+        : (item.name+' '+item.key+' '+item.family).toLowerCase().includes(q);
+      const match = (!onlyFavorites || prefs(item).favorite) && (!family || family === item.family) && found;
+      tiles.get(item).hidden = !match;
+      return match;
+    });
+    $('empty').hidden = !!visible.length;
+    $('empty').textContent = !catalog.length ? 'Не удалось прочитать catalog.js рядом с галереей.'
+      : onlyFavorites && !favorites().length ? 'Нажмите на сердце под кадром, чтобы добавить стиль в избранное.'
+      : 'Нет совпадений. Измените запрос или группу.';
+    if (reset) window.scrollTo(0, 0);
+  }
+  function switchView(selected) {
+    onlyFavorites = selected;
+    $('favorites').setAttribute('aria-pressed',selected);
+    $('all').setAttribute('aria-pressed',!selected);
+    $('query').value = $('family').value = '';
+    filter(true);
+  }
+  for (const family of new Set(catalog.map(i => i.family))) $('family').add(new Option(family,family));
+  for (const item of catalog) {
+    const tile = $('tile').content.firstElementChild.cloneNode(true);
+    tile.querySelector('img').src = 'thumbs/' + number(item) + '.jpg';
+    tile.querySelector('.num').textContent = number(item);
+    tile.querySelector('.name').textContent = item.name;
+    tile.querySelector('.art').setAttribute('aria-label','Открыть ' + number(item) + ' · ' + item.name);
+    tile.querySelectorAll('.art,.open').forEach(button => button.onclick = () => {
+      sequence = visible.slice();
+      show(item);
+      $('detail').showModal();
+      $('detail').scrollTop = 0;
+    });
+    tile.querySelector('.heart').onclick = () => toggle(item);
+    $('grid').append(tile);
+    tiles.set(item,tile);
+    applyState(item);
+  }
+  $('all').onclick = () => switchView(false);
+  $('favorites').onclick = () => switchView(true);
+  $('query').oninput = $('family').onchange = () => filter(true);
+  counts();
+  filter();
+
+  function show(item) {
+    current = item;
+    $('position').textContent = (sequence.indexOf(item)+1)+' / '+sequence.length;
+    $('next').disabled = $('prev').disabled = sequence.length < 2;
+    $('large').alt = item.name;
+    $('source').href = $('large').src = png(item);
+    $('group').textContent = '№ '+number(item)+' · '+item.family;
+    $('name').textContent = item.name;
+    $('note').textContent = item.note || '';
+    $('comment').value = prefs(item).comment;
+    applyState(item);
+    $('detail').scrollTop = document.querySelector('aside').scrollTop = 0;
+  }
+  function move(delta) {
+    show(sequence[(sequence.indexOf(current) + delta + sequence.length) % sequence.length]);
+  }
+  $('prev').onclick = () => move(-1);
+  $('next').onclick = () => move(1);
+  $('save').onclick = () => toggle(current);
+  $('comment').oninput = () => {
+    prefs(current).comment = $('comment').value;
+    update(current);
+  };
+  for (const tag of tags) {
+    const button = document.createElement('button');
+    button.textContent = tag;
+    button.onclick = () => {
+      const p = prefs(current);
+      p.likes = p.likes.includes(tag) ? p.likes.filter(t => t !== tag) : [...p.likes,tag];
+      update(current);
+    };
+    document.querySelector('.tags').append(button);
+  }
+  document.querySelectorAll('.exit').forEach(button => button.onclick = () => button.closest('dialog').close());
+  $('detail').onkeydown = event => {
+    if (event.target === $('comment') || event.metaKey || event.altKey || event.ctrlKey) return;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  };
+  $('detail').onclose = () => {
+    if (!tiles.get(current).hidden) {
+      tiles.get(current).querySelector('.art').focus({preventScroll:true});
+      tiles.get(current).scrollIntoView({block:'nearest'});
+    }
+  };
+  $('compare').onclick = () => {
+    const items = favorites();
+    const selects = [...document.querySelectorAll('.pair select')];
+    function render() {
+      selects.forEach((select,side) => {
+        const item = items[select.selectedIndex], p = prefs(item);
+        const img = select.nextElementSibling;
+        img.alt = item.name;
+        img.src = png(item);
+        img.nextElementSibling.textContent = [...p.likes, p.comment.trim()].filter(Boolean).join(' · ');
+        for (const option of select.options) option.disabled = option.index === selects[1-side].selectedIndex;
+      });
+    }
+    selects.forEach((select,side) => {
+      select.replaceChildren(...items.map(item => new Option(number(item)+' · '+item.name,item.id)));
+      select.selectedIndex = side;
+      select.onchange = render;
+    });
+    render();
+    $('duo').showModal();
+    $('duo').scrollTop = 0;
+  };
+  $('download').onclick = () => {
+    const entries = catalog.filter(haveData).map(({id, key, name, family}) => ({id, key, name, family, ...data[id]}));
+    const payload = {scene:'moscow-01', version:1, favorites:favorites().map(i => i.id), entries};
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+    link.download = 'moscow-selection.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href),30000);
+  };
+  $('copy').onclick = async () => {
+    const numbers = favorites().map(number).join(', ');
+    try {
+      await navigator.clipboard.writeText(numbers);
+      $('toast').textContent = 'Номера скопированы';
+      $('toast').hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => $('toast').hidden = true,2200);
+    } catch { window.prompt('Скопируйте номера',numbers); }
+  };
+})();
+</script>
+</body>
+</html>

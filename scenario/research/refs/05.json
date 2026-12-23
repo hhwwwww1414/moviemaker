@@ -1,0 +1,96 @@
+{
+ "format": "explainer",
+ "title": "Три плагина для Reels",
+ "wpm": 168,
+ "gap_s": 0.15,
+ "beats": [
+  {
+   "role": "HOOK",
+   "say": "Три плагина Codex для твоих рилсов!",
+   "dur_s": 2.14,
+   "visual": "(референс)",
+   "onscreen": "Три плагина Codex для твоих ри",
+   "visual_changes": 1
+  },
+  {
+   "role": "ITEM",
+   "say": "Первый — Trendsee.",
+   "dur_s": 1.26,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "PROOF",
+   "say": "С ним нашёл 43 ролика с коэффициентом виральности от двух.",
+   "dur_s": 3.16,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "ITEM",
+   "say": "Второй — Spreadsheets.",
+   "dur_s": 1.24,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "EXPLAIN",
+   "say": "Собрал ссылки в таблицу и сравнил комментарии на тысячу просмотров.",
+   "dur_s": 3.36,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "PROOF",
+   "say": "У ролика про плагины Claude Code почти 28,",
+   "dur_s": 2.32,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "PROOF",
+   "say": "а у миллионника про поиск клиентов меньше одного.",
+   "dur_s": 2.4,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "ITEM",
+   "say": "Третий — ElevenLabs.",
+   "dur_s": 1.3,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "EXPLAIN",
+   "say": "Даю ему текст и получаю озвучку.",
+   "dur_s": 1.96,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "CTA",
+   "say": "Хочешь повторить? Пиши «Связка».",
+   "dur_s": 1.92,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "CTA",
+   "say": "Пришлю таблицу и три готовых запроса.",
+   "dur_s": 2.12,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  }
+ ]
+}

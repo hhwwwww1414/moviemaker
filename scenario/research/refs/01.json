@@ -1,0 +1,136 @@
+{
+ "format": "explainer",
+ "title": "Три репозитория для моушн-графики",
+ "wpm": 168,
+ "gap_s": 0.15,
+ "beats": [
+  {
+   "role": "HOOK",
+   "say": "Если ты ведёшь YouTube и хочешь, чтобы Claude делал тебе графику как настоящий моушн-дизайнер,",
+   "dur_s": 4.02,
+   "visual": "(референс)",
+   "onscreen": "Если ты ведёшь YouTube и хочеш",
+   "visual_changes": 1
+  },
+  {
+   "role": "PROMISE",
+   "say": "тебе нужны эти три репозитория.",
+   "dur_s": 1.34,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "FRICTION",
+   "say": "Все три лежат на GitHub бесплатно.",
+   "dur_s": 1.72,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "ITEM",
+   "say": "Первый — Vox.",
+   "dur_s": 0.52,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "EXPLAIN",
+   "say": "Даёшь тему, а он собирает объясняющий ролик в стиле бумажного коллажа.",
+   "dur_s": 2.96,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "EXPLAIN",
+   "say": "Сценарий, картинки, озвучка, музыка и субтитры.",
+   "dur_s": 2.12,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "FRICTION",
+   "say": "Для картинок и голоса нужен один ключ.",
+   "dur_s": 1.78,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "ITEM",
+   "say": "Второй — Claude Drawing.",
+   "dur_s": 0.96,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "EXPLAIN",
+   "say": "Claude рисует иллюстрации кодом без нейросети для картинок.",
+   "dur_s": 2.62,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "PROOF",
+   "say": "83 стиля — от акварели до пиксель-арта.",
+   "dur_s": 2.24,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "FRICTION",
+   "say": "Работает без интернета и без ключей.",
+   "dur_s": 1.76,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "ITEM",
+   "say": "Третий — Bang Motion.",
+   "dur_s": 0.9,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "EXPLAIN",
+   "say": "Он собирает заставку для канала: текст и камера, которая движется как в настоящем видео.",
+   "dur_s": 3.74,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "EXPLAIN",
+   "say": "Готовое выгружаешь в MP4.",
+   "dur_s": 1.5,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "RECAP",
+   "say": "Так у каждого ролика свой вид, а не шаблон, как у всех.",
+   "dur_s": 2.22,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "CTA",
+   "say": "Ссылки на все три оставил в Телеграме, ссылка в шапке профиля.",
+   "dur_s": 2.7,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  }
+ ]
+}

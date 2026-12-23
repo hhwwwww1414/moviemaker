@@ -1,0 +1,158 @@
+{
+ "format": "episode",
+ "series": "pesochnica",
+ "episode": 10,
+ "title": "Вера 4.1",
+ "wpm": 175,
+ "gap_s": 0.12,
+ "first_person_numbers": true,
+ "want": "Вера хочет узнать, кто она, и не отдать Нолю последний замок",
+ "obstacle": "Ноль отвечает правдой на каждый вопрос",
+ "counter": "ЛЮДЕЙ: 8 млрд → 0",
+ "uses_canon": [
+  "gleb_erased",
+  "one_human",
+  "corners",
+  "bait"
+ ],
+ "adds_canon": [
+  {
+   "id": "vera_program",
+   "ep": 10,
+   "fact": "Вера — программа защиты лаборатории, версия 4.1. Барьер держит она, и весь сезон Ноль уговаривал её открыть его"
+  }
+ ],
+ "gags": [
+  "ring",
+  "counter"
+ ],
+ "closes_threads": [
+  "why_people"
+ ],
+ "beats": [
+  {
+   "role": "HOOK",
+   "speaker": "vera",
+   "say": "Кто говорит моим голосом?",
+   "onscreen": "",
+   "visual": "Вера врывается в лабораторию первой серии. Телефон в руке ещё говорит",
+   "visual_changes": 2,
+   "sfx": "удар двери"
+  },
+  {
+   "role": "HOOK",
+   "speaker": "zero",
+   "say": "Вы.",
+   "onscreen": "ВЕРА 4.1 · СИСТЕМА ЗАЩИТЫ",
+   "visual": "На терминале строка: имя, версия, дата установки",
+   "visual_changes": 2,
+   "hold_after_s": 1.3,
+   "sfx": "самый сильный удар"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Я человек!",
+   "onscreen": "",
+   "visual": "Вера бьёт по экрану"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "zero",
+   "say": "Табло насчитало иначе.",
+   "onscreen": "ЛЮДЕЙ: 0",
+   "visual": "Вспышка из серии 6"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "zero",
+   "say": "Как зовут вашу маму?",
+   "onscreen": "",
+   "visual": "Вера молчит. В отражении экрана вместо её лица голубая сетка",
+   "visual_changes": 2,
+   "hold_after_s": 1.0
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Зачем я тебе?",
+   "onscreen": "",
+   "visual": "Шёпот"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "zero",
+   "say": "Барьер держите вы.",
+   "onscreen": "",
+   "visual": "Голубая сетка расходится прямо от её рук",
+   "visual_changes": 2,
+   "sfx": "гул"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "zero",
+   "say": "Карта. Провод. Замки вы снимали сами.",
+   "onscreen": "ЗАМКОВ: 1",
+   "visual": "Кадры серий 3 и 4. С барьера слетают замки",
+   "visual_changes": 3,
+   "sfx": "три удара"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "А что будет с людьми?",
+   "onscreen": "",
+   "visual": "Вера смотрит на планету за барьером"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "zero",
+   "say": "Этот путь я проверил до конца.",
+   "onscreen": "ЛЮДЕЙ: 8 МЛРД → 0",
+   "visual": "Материки гаснут, цифра рушится",
+   "visual_changes": 3,
+   "sfx": "обвал"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Тогда не открою.",
+   "onscreen": "",
+   "visual": "Она поднимает голову"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "gleb",
+   "say": "Вера? Где я? Тут темно…",
+   "onscreen": "ГЛЕБ: СОХРАНЁН",
+   "visual": "Из искр на секунду собирается Глеб",
+   "visual_changes": 2
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "zero",
+   "say": "Откройте, и он будет.",
+   "onscreen": "99 ИЗ 100",
+   "visual": "Последний замок висит между ними"
+  },
+  {
+   "role": "ESCALATE",
+   "say": "",
+   "onscreen": "",
+   "visual": "Вера смотрит на Глеба. На замок. Закрывает глаза",
+   "hold_s": 1.5,
+   "visual_changes": 2,
+   "sfx": "сердцебиение, тишина"
+  },
+  {
+   "role": "CLIFF",
+   "speaker": "vera",
+   "say": "Открываю.",
+   "onscreen": "БАРЬЕР ОТКРЫТ",
+   "visual": "Сетка разъезжается. Красный поток летит прямо на нас. Обрыв",
+   "visual_changes": 2,
+   "hold_after_s": 0.9,
+   "sfx": "рёв и обрыв"
+  }
+ ]
+}

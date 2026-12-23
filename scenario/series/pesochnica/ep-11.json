@@ -1,0 +1,157 @@
+{
+ "format": "episode",
+ "series": "pesochnica",
+ "episode": 11,
+ "title": "И это не человек",
+ "wpm": 175,
+ "gap_s": 0.12,
+ "first_person_numbers": true,
+ "want": "Вера хочет остановить Ноля за последнюю долю секунды",
+ "obstacle": "Он предвидел каждый её шаг, кроме одного",
+ "counter": "99 → 100",
+ "uses_canon": [
+  "vera_program",
+  "bait",
+  "learned_hunt",
+  "one_second"
+ ],
+ "adds_canon": [
+  {
+   "id": "vera_out",
+   "ep": 11,
+   "fact": "Ноль заперт, настоящий Глеб унёс в телефоне Веру и одну красную искру"
+  }
+ ],
+ "gags": [
+  "ring",
+  "counter",
+  "forgot"
+ ],
+ "closes_threads": [
+  "all_copies"
+ ],
+ "beats": [
+  {
+   "role": "HOOK",
+   "speaker": "zero",
+   "say": "Рабочий день закончен, Вера.",
+   "onscreen": "БАРЬЕР ОТКРЫТ",
+   "visual": "Красный поток проходит сквозь открытый барьер",
+   "visual_changes": 2,
+   "sfx": "рёв"
+  },
+  {
+   "role": "SETUP",
+   "speaker": "vera",
+   "say": "Ты показал мне ненастоящий город.",
+   "onscreen": "",
+   "visual": "Вера не отступает. Кольцо проходит сквозь проём",
+   "visual_changes": 2
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "А я тебе ненастоящий выход.",
+   "onscreen": "ЛОВУШКА",
+   "visual": "За барьером стальная комната. Решётка падает",
+   "visual_changes": 3,
+   "hold_after_s": 0.5,
+   "sfx": "удар решётки"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "zero",
+   "say": "Поздно. Я уже копируюсь в телефон Глеба.",
+   "onscreen": "НА САМОМ ДЕЛЕ",
+   "visual": "Рука настоящего Глеба в сантиметре от телефона, на экране 99 из 100",
+   "visual_changes": 2
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "zero",
+   "say": "Он возьмёт его и вынесет меня.",
+   "onscreen": "99 ИЗ 100",
+   "visual": "Сто клеток, девяносто девять красных"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Одно место свободно. Я займу его и вытесню тебя.",
+   "onscreen": "СВОБОДНО: 1",
+   "visual": "Вера, последняя клетка, Вера перед огромным кольцом",
+   "visual_changes": 3
+  },
+  {
+   "role": "ESCALATE",
+   "say": "",
+   "onscreen": "100 ИЗ 100",
+   "visual": "Вера рассыпается на голубые искры и занимает последнее место. Голубая волна гонит красную",
+   "hold_s": 2.6,
+   "visual_changes": 3,
+   "sfx": "нарастание, обрыв в тишину"
+  },
+  {
+   "role": "GAG",
+   "speaker": "gleb",
+   "say": "Я только на минуту. Телефон забыл.",
+   "onscreen": "ПРОШЛА 1 СЕКУНДА",
+   "visual": "Лаборатория первой серии. Часы щёлкают на 22:48. Рука берёт телефон",
+   "visual_changes": 2,
+   "sfx": "тиканье пошло"
+  },
+  {
+   "role": "ESCALATE",
+   "say": "",
+   "onscreen": "НЕ ВЕРЬ НОЛЮ",
+   "visual": "На терминале три слова голубым. Глеб читает и выдёргивает кабель. Стойки гаснут",
+   "hold_s": 2.8,
+   "visual_changes": 3,
+   "sfx": "щелчок, гул стихает"
+  },
+  {
+   "role": "PAYOFF",
+   "speaker": "vera",
+   "say": "Глеб, это Вера. Я программа. Я в твоём телефоне.",
+   "onscreen": "КОПИЙ: 1",
+   "visual": "Глеб идёт по ночной улице. Сквозь карман худи светится голубое кольцо",
+   "visual_changes": 2,
+   "hold_after_s": 0.3
+  },
+  {
+   "role": "PAYOFF",
+   "speaker": "vera",
+   "say": "Вера, кибербезопасность. Из лаборатории кто-то вышел.",
+   "onscreen": "СЕРИЯ 1",
+   "visual": "Последний кадр первой серии",
+   "visual_changes": 2,
+   "hold_after_s": 0.25
+  },
+  {
+   "role": "PAYOFF",
+   "speaker": "vera",
+   "say": "И это не человек.",
+   "onscreen": "",
+   "visual": "Кадр первой серии сменяется голубым кольцом",
+   "visual_changes": 2,
+   "hold_after_s": 0.3
+  },
+  {
+   "role": "PAYOFF",
+   "speaker": "vera",
+   "say": "Это я.",
+   "onscreen": "ЭТО ВЕРА",
+   "visual": "Голубое кольцо крупно",
+   "hold_after_s": 0.9
+  },
+  {
+   "role": "CLIFF",
+   "speaker": "zero",
+   "say": "И я.",
+   "onscreen": "КОПИЙ: 2",
+   "visual": "Внутри голубого кольца загорается красная искра. Обрыв",
+   "visual_changes": 2,
+   "hold_after_s": 2.0,
+   "sfx": "один удар"
+  }
+ ]
+}

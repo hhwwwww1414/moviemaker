@@ -1,0 +1,128 @@
+{
+ "format": "explainer",
+ "title": "Семь ролей YouTube-конвейера",
+ "wpm": 168,
+ "gap_s": 0.15,
+ "beats": [
+  {
+   "role": "HOOK",
+   "say": "Целую команду для ведения YouTube теперь можно забрать на GitHub. Полностью бесплатно.",
+   "dur_s": 4.44,
+   "visual": "(референс)",
+   "onscreen": "Целую команду для ведения YouT",
+   "visual_changes": 1
+  },
+  {
+   "role": "PROMISE",
+   "say": "Внутри сразу семь агентов. Они делят работу и ведут канал как конвейер.",
+   "dur_s": 3.76,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "ITEM",
+   "say": "Первый ищет тренды и ролики конкурентов, которые залетели.",
+   "dur_s": 2.74,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "ITEM",
+   "say": "Второй пишет по ним сценарий с крючком и сюжетом.",
+   "dur_s": 2.36,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "ITEM",
+   "say": "Третий делает обложки на тест.",
+   "dur_s": 1.44,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "ITEM",
+   "say": "Четвёртый — заголовки и описания под поиск.",
+   "dur_s": 2.28,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "TURN",
+   "say": "Но главное делает пятый.",
+   "dur_s": 1.44,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "EXPLAIN",
+   "say": "Сам начитывает голос, подбирает кадры и склеивает готовое видео.",
+   "dur_s": 3.2,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "ITEM",
+   "say": "Шестой выкладывает ролик на канал, как только ты дашь добро.",
+   "dur_s": 2.54,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "ITEM",
+   "say": "Седьмой разбирает аналитику и возвращает выводы первому.",
+   "dur_s": 2.72,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "RECAP",
+   "say": "Круг замыкается.",
+   "dur_s": 0.72,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "ITEM",
+   "say": "Система называется YouTube Automation Agent.",
+   "dur_s": 2.66,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "PROOF",
+   "say": "Почти шесть тысяч звёзд.",
+   "dur_s": 1.56,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "FRICTION",
+   "say": "Открытый код и запуск даже на локальных моделях.",
+   "dur_s": 2.64,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "CTA",
+   "say": "Пиши «Ютубер», пришлю ссылку и как запустить у себя.",
+   "dur_s": 2.64,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  }
+ ]
+}

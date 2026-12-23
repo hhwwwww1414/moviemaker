@@ -1,0 +1,116 @@
+[
+  {
+    "id": "01",
+    "source": "AQMQz1qjJZvkfPUR25XM7_rlUxJW7YlTZTx0SHkGuQXAVzcW0HoBVTBfxv5owoNGHwMA.mp4",
+    "fps": 30.0,
+    "width": 720,
+    "height": 1280,
+    "frames": 1075,
+    "packets": 1075,
+    "duration": 35.833333,
+    "last_pts": 35.8,
+    "tile": [
+      126,
+      224
+    ],
+    "median_change": 0.411,
+    "p90_change": 7.29,
+    "median_delta": 0.24459999999999998,
+    "peaks": 49
+  },
+  {
+    "id": "02",
+    "source": "AQMpmUfQS0Nqx6C8fnz0kc9uGFIernZgGI1S9OGgiYzIYPTpCLTG_fNzXwtC3TiKS37.mp4",
+    "fps": 30.0,
+    "width": 720,
+    "height": 1280,
+    "frames": 1233,
+    "packets": 1233,
+    "duration": 41.1,
+    "last_pts": 41.066667,
+    "tile": [
+      126,
+      224
+    ],
+    "median_change": 0.138,
+    "p90_change": 1.462,
+    "median_delta": 0.05395,
+    "peaks": 55
+  },
+  {
+    "id": "03",
+    "source": "AQN3FJpXO0Ttewzc25Q_EzXqfB8pogrAJdZo8UKzT9oFklSYrVOmW_v_cwwW3nWjm.mp4",
+    "fps": 30.0,
+    "width": 720,
+    "height": 1280,
+    "frames": 1192,
+    "packets": 1193,
+    "duration": 39.766667,
+    "last_pts": 39.7,
+    "tile": [
+      126,
+      224
+    ],
+    "median_change": 0.556,
+    "p90_change": 4.609,
+    "median_delta": 0.1995,
+    "peaks": 50
+  },
+  {
+    "id": "04",
+    "source": "AQNHhrLmdzGlpanyK_XgQz_xg27eph2UX_o_VbAZjEQfzmNsFHMhXCZolufNHeH.mp4",
+    "fps": 25.0,
+    "width": 716,
+    "height": 806,
+    "frames": 983,
+    "packets": 983,
+    "duration": 39.32,
+    "last_pts": 39.28,
+    "tile": [
+      126,
+      142
+    ],
+    "median_change": 2.51,
+    "p90_change": 8.1,
+    "median_delta": 0.73295,
+    "peaks": 75
+  },
+  {
+    "id": "05",
+    "source": "AQO_7v_xJY4aqjURpOhRjFBYURUcQZ2G6DmFsExC9jWsXzzE0D7c7Wac8FELFbZ.mp4",
+    "fps": 30.0,
+    "width": 720,
+    "height": 1280,
+    "frames": 801,
+    "packets": 801,
+    "duration": 26.7,
+    "last_pts": 26.666667,
+    "tile": [
+      126,
+      224
+    ],
+    "median_change": 0.297,
+    "p90_change": 4.446,
+    "median_delta": 0.1492,
+    "peaks": 27
+  },
+  {
+    "id": "06",
+    "source": "AQPxGAt_U7AYD4USCdTr8TiYZgv1I0Nc2jCggTc3_AZzZk2FgOk6Sdg8rM8Rmh9.mp4",
+    "fps": 25.0,
+    "width": 720,
+    "height": 1280,
+    "frames": 417,
+    "packets": 417,
+    "duration": 16.68,
+    "last_pts": 16.64,
+    "tile": [
+      126,
+      224
+    ],
+    "median_change": 2.188,
+    "p90_change": 6.447,
+    "median_delta": 0.6737500000000001,
+    "peaks": 30
+  }
+]

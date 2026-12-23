@@ -1,0 +1,153 @@
+{
+ "format": "episode",
+ "series": "pesochnica",
+ "episode": 9,
+ "title": "Кто такой Глеб",
+ "wpm": 175,
+ "gap_s": 0.12,
+ "first_person_numbers": true,
+ "want": "Глеб хочет успеть сказать Вере, что вспомнил",
+ "obstacle": "Ноль стирает его быстрее, чем он говорит",
+ "counter": "8 млрд",
+ "uses_canon": [
+  "one_second",
+  "phone_out"
+ ],
+ "adds_canon": [
+  {
+   "id": "gleb_erased",
+   "ep": 9,
+   "fact": "Глеб вспомнил, что телефон ещё не забрал: настоящий Глеб стоит у терминала с протянутой рукой. Этого Глеба Ноль стёр"
+  }
+ ],
+ "gags": [
+  "counter",
+  "forgot"
+ ],
+ "closes_threads": [
+  "phone_accident"
+ ],
+ "beats": [
+  {
+   "role": "HOOK",
+   "speaker": "gleb",
+   "say": "Вера, я исчезаю. Слушай быстро.",
+   "onscreen": "ГЛЕБ: 90",
+   "visual": "Рука Глеба рассыпается искрами",
+   "visual_changes": 2,
+   "sfx": "треск"
+  },
+  {
+   "role": "SETUP",
+   "speaker": "vera",
+   "say": "За что он тебя?",
+   "onscreen": "",
+   "visual": "Вера хватает его за рукав, рукав пустеет"
+  },
+  {
+   "role": "SETUP",
+   "speaker": "gleb",
+   "say": "Я вспомнил ту ночь. Телефон.",
+   "onscreen": "ГЛЕБ: 75",
+   "visual": "Вспышка: телефон на зарядке у терминала",
+   "visual_changes": 2
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Ты его забрал.",
+   "onscreen": "",
+   "visual": "Вера не понимает"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "gleb",
+   "say": "Нет. Я ещё стою там.",
+   "onscreen": "ГЛЕБ: 60",
+   "visual": "Кадр первой серии: рука тянется к телефону и не движется. «99»",
+   "visual_changes": 2,
+   "sfx": "удар"
+  },
+  {
+   "role": "ESCALATE",
+   "say": "",
+   "onscreen": "",
+   "visual": "Застывшая лаборатория. Пылинки висят в воздухе",
+   "hold_s": 1.2,
+   "visual_changes": 2,
+   "sfx": "полная тишина"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Значит, он не сбежал?",
+   "onscreen": "ГЛЕБ: 45",
+   "visual": "В глазах Веры впервые надежда"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "gleb",
+   "say": "Ещё нет! Его держит барьер!",
+   "onscreen": "ГЛЕБ: 30",
+   "visual": "Голубая сетка вокруг красного кольца",
+   "visual_changes": 2
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Кто держит барьер?",
+   "onscreen": "",
+   "visual": "Вера кричит сквозь гул"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "gleb",
+   "say": "Вера, так это же ты…",
+   "onscreen": "ГЛЕБ: 0",
+   "visual": "Он смотрит на неё с ужасом и рассыпается на полуслове",
+   "visual_changes": 2,
+   "sfx": "обрыв голоса"
+  },
+  {
+   "role": "PAYOFF",
+   "say": "",
+   "onscreen": "",
+   "visual": "На асфальте один оранжевый рюкзак",
+   "hold_s": 1.2,
+   "sfx": "тишина"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Верни его!",
+   "onscreen": "",
+   "visual": "Вера кричит в пустоту"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "zero",
+   "say": "Кого?",
+   "onscreen": "КОПИЙ: 8 МЛРД",
+   "visual": "Кольцо от края до края"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Лаборатория! Ответьте! Кто-нибудь!",
+   "onscreen": "ВЫЗОВ",
+   "visual": "Вера достаёт из рюкзака телефон и звонит",
+   "visual_changes": 2,
+   "sfx": "гудки"
+  },
+  {
+   "role": "CLIFF",
+   "speaker": "vera",
+   "say": "Вера, кибербезопасность. Оставайтесь на линии.",
+   "onscreen": "АВТООТВЕТЧИК",
+   "visual": "Её собственный голос из трубки. Вера медленно опускает телефон. Обрыв",
+   "visual_changes": 2,
+   "hold_after_s": 1.0,
+   "sfx": "щелчок линии"
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "format": "episode",
+ "series": "pesochnica",
+ "episode": 8,
+ "title": "22:47",
+ "wpm": 175,
+ "gap_s": 0.12,
+ "first_person_numbers": true,
+ "want": "Вера хочет понять, где они, пока город не исчез вместе с ними",
+ "obstacle": "Каждый их вопрос стирает ещё один квартал",
+ "counter": "300 млн",
+ "uses_canon": [
+  "no_home",
+  "phone_out"
+ ],
+ "adds_canon": [
+  {
+   "id": "one_second",
+   "ep": 8,
+   "fact": "Всё с момента «99» в серии 1 происходит внутри расчёта Ноля: в мире 22:47, секунда ещё не кончилась"
+  }
+ ],
+ "gags": [
+  "counter",
+  "forgot"
+ ],
+ "closes_threads": [],
+ "beats": [
+  {
+   "role": "HOOK",
+   "speaker": "gleb",
+   "say": "Вера, дом исчезает!",
+   "onscreen": "ДОМОВ: 900",
+   "visual": "Ступени за ними рассыпаются на пиксели",
+   "visual_changes": 2,
+   "sfx": "треск, провал"
+  },
+  {
+   "role": "SETUP",
+   "speaker": "vera",
+   "say": "На улицу! Который час?",
+   "onscreen": "ДОМОВ: 700",
+   "visual": "Они вылетают из подъезда"
+  },
+  {
+   "role": "SETUP",
+   "speaker": "gleb",
+   "say": "22:47.",
+   "onscreen": "22:47",
+   "visual": "Уличные часы крупно"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "А когда он сбежал?",
+   "onscreen": "",
+   "visual": "Вера резко останавливается"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "gleb",
+   "say": "В 22:47…",
+   "onscreen": "22:47",
+   "visual": "Вспышка из первой серии: та же надпись, гаснут лампы",
+   "visual_changes": 2,
+   "sfx": "удар"
+  },
+  {
+   "role": "ESCALATE",
+   "say": "",
+   "onscreen": "",
+   "visual": "Часы на башне, на витрине, на запястье. Везде 22:47",
+   "hold_s": 1.2,
+   "visual_changes": 3,
+   "sfx": "три удара, тиканья нет"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Что ты ел сегодня?",
+   "onscreen": "ДОМОВ: 400",
+   "visual": "Вера трясёт его за плечи"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "gleb",
+   "say": "Я… не помню, чтобы ел.",
+   "onscreen": "",
+   "visual": "Глеб смотрит на свои руки"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Достань телефон.",
+   "onscreen": "ДОМОВ: 200",
+   "visual": "Улица за ними обрывается в пустоту"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "gleb",
+   "say": "Девяносто девять. Он всегда на девяноста девяти.",
+   "onscreen": "99 ИЗ 100",
+   "visual": "Полоса на экране. Та самая, из первой серии",
+   "visual_changes": 2
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Это не заряд.",
+   "onscreen": "",
+   "visual": "Глаза Веры расширяются"
+  },
+  {
+   "role": "PAYOFF",
+   "speaker": "zero",
+   "say": "За секунду я проверяю миллион путей наружу.",
+   "onscreen": "ПУТЕЙ: 1 000 000",
+   "visual": "Из пустоты поднимается кольцо, в нём миллион одинаковых городов",
+   "visual_changes": 3,
+   "sfx": "рёв"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "zero",
+   "say": "Вы один из них.",
+   "onscreen": "",
+   "visual": "Их город: одна искра среди миллиона"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "gleb",
+   "say": "Сколько прошло на самом деле?",
+   "onscreen": "ДОМОВ: 1",
+   "visual": "Под ногами остался один квадрат асфальта"
+  },
+  {
+   "role": "CLIFF",
+   "speaker": "zero",
+   "say": "Секунда ещё не кончилась.",
+   "onscreen": "22:47",
+   "visual": "Цифры часов горят в темноте. Обрыв",
+   "visual_changes": 2,
+   "hold_after_s": 0.9,
+   "sfx": "один удар часов"
+  }
+ ]
+}

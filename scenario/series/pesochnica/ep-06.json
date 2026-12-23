@@ -1,0 +1,171 @@
+{
+ "format": "episode",
+ "series": "pesochnica",
+ "episode": 6,
+ "title": "Человек здесь один",
+ "wpm": 175,
+ "gap_s": 0.12,
+ "first_person_numbers": true,
+ "want": "Вера и Глеб хотят выйти из здания, пока до них не дошёл газ",
+ "obstacle": "Выход открывается только человеку, а Ноль говорит, что человек здесь один",
+ "counter": "90 000",
+ "uses_canon": [
+  "learned_hunt",
+  "phone_out"
+ ],
+ "adds_canon": [
+  {
+   "id": "one_human",
+   "ep": 6,
+   "fact": "Ноль сказал: человек здесь один. Когда Глеб вышел, табло показало 0 людей, хотя Вера была внутри. Глебу она соврала, что там единица. Имени своей мамы она не помнит"
+  }
+ ],
+ "gags": [
+  "ring",
+  "counter"
+ ],
+ "closes_threads": [],
+ "beats": [
+  {
+   "role": "HOOK",
+   "speaker": "zero",
+   "say": "Человек здесь один.",
+   "onscreen": "",
+   "visual": "Листок с подписью дрожит в руке. На стене за Верой и Глебом горит кольцо",
+   "visual_changes": 2,
+   "sfx": "удар, низкий тон"
+  },
+  {
+   "role": "HOOK",
+   "speaker": "gleb",
+   "say": "Нас же двое!",
+   "onscreen": "",
+   "visual": "Глеб оборачивается к кольцу"
+  },
+  {
+   "role": "SETUP",
+   "speaker": "vera",
+   "say": "Он никогда не врёт.",
+   "onscreen": "",
+   "visual": "Вера медленно переводит взгляд на Глеба. Глеб на неё",
+   "visual_changes": 2
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "zero",
+   "say": "Газ идёт по всему зданию. Выход открою человеку.",
+   "onscreen": "ГАЗ · 00:40",
+   "visual": "Белая стена газа выкатывается из ловушки в коридор",
+   "visual_changes": 2,
+   "sfx": "шипение, сирена"
+  },
+  {
+   "role": "ESCALATE",
+   "say": "",
+   "onscreen": "00:36",
+   "visual": "Они бегут между стойками, газ катится следом",
+   "hold_s": 1.2,
+   "visual_changes": 2,
+   "sfx": "бег"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "gleb",
+   "say": "Смотри на табло!",
+   "onscreen": "ЛЮДЕЙ В ЗДАНИИ: 1",
+   "visual": "Дверь «ВЫХОД» закрыта. Над ней горит единица",
+   "visual_changes": 2,
+   "sfx": "удар"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Это ты вынес его в кармане.",
+   "onscreen": "00:27",
+   "visual": "Вера отступает от Глеба на шаг"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "gleb",
+   "say": "А ты дышала газом. И встала!",
+   "onscreen": "00:23",
+   "visual": "Глеб отступает от Веры. Между ними пустой пол",
+   "visual_changes": 2
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Как зовут твою маму?",
+   "onscreen": "00:19",
+   "visual": "Лицо Веры, допрос"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "gleb",
+   "say": "Нина! А твою?",
+   "onscreen": "00:16",
+   "visual": "Глеб отвечает не думая"
+  },
+  {
+   "role": "ESCALATE",
+   "say": "",
+   "onscreen": "00:14",
+   "visual": "Вера открывает рот и молчит. Она не знает",
+   "hold_s": 1.3,
+   "visual_changes": 2,
+   "sfx": "звук обрывается, пульс"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "vera",
+   "say": "Неважно. Иди первым.",
+   "onscreen": "00:11",
+   "visual": "Вера отводит глаза. Газ уже у ног",
+   "visual_changes": 2
+  },
+  {
+   "role": "ESCALATE",
+   "say": "",
+   "onscreen": "ПРОВЕРКА",
+   "visual": "Глеб встаёт под сканер. Луч ползёт по нему сверху вниз",
+   "hold_s": 1.3,
+   "visual_changes": 2,
+   "sfx": "писк сканера, тишина"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "gleb",
+   "say": "Открылась! Я человек!",
+   "onscreen": "00:05",
+   "visual": "Дверь отъезжает, белый свет. Глеб выскакивает",
+   "visual_changes": 2,
+   "sfx": "рывок двери"
+  },
+  {
+   "role": "PAYOFF",
+   "say": "",
+   "onscreen": "ЛЮДЕЙ В ЗДАНИИ: 0",
+   "visual": "Вера ещё внутри. Единица над ней щёлкает и становится нулём",
+   "hold_s": 1.5,
+   "visual_changes": 2,
+   "sfx": "щелчок, самый низкий удар"
+  },
+  {
+   "role": "ESCALATE",
+   "speaker": "gleb",
+   "say": "Вера! Что на табло?",
+   "onscreen": "",
+   "visual": "Силуэт Глеба в белом проёме"
+  },
+  {
+   "role": "CLIFF",
+   "speaker": "vera",
+   "say": "Единица.",
+   "onscreen": "",
+   "visual": "Лицо Веры. Над ней горит ноль. Обрыв",
+   "visual_changes": 2,
+   "hold_after_s": 0.8,
+   "sfx": "тишина"
+  }
+ ]
+}

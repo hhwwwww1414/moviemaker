@@ -1,0 +1,46 @@
+{
+ "service": "ElevenLabs",
+ "model": "Eleven v4",
+ "language": "Russian",
+ "zero": {
+  "name": "Ноль",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "stability": 0.8,
+  "similarity": 0.75,
+  "voice": "Brian"
+ },
+ "gleb": {
+  "name": "Глеб",
+  "voice_id": "bIHbv24MWmeRgasZH58o",
+  "stability": 0.4,
+  "similarity": 0.75,
+  "voice": "Will"
+ },
+ "vera": {
+  "name": "Вера",
+  "voice_id": "EXAVITQu4vr4xnSDxMaL",
+  "stability": 0.6,
+  "similarity": 0.75,
+  "voice": "Sarah"
+ },
+ "serii_1_2": {
+  "zero": {
+   "name": "Ноль",
+   "voice_id": "vpZPTtZ8M7lCRhLvDsA3",
+   "stability": 0.8,
+   "similarity": 0.75
+  },
+  "gleb": {
+   "name": "Глеб",
+   "voice_id": "NZF355FjIDPNa1NAVbvS",
+   "stability": 0.4,
+   "similarity": 0.75
+  },
+  "vera": {
+   "name": "Вера",
+   "voice_id": "xB3qDjDjDrBNDKR95urf",
+   "stability": 0.6,
+   "similarity": 0.75
+  }
+ }
+}

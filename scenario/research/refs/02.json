@@ -1,0 +1,120 @@
+{
+ "format": "explainer",
+ "title": "Почему Reels не зашёл",
+ "wpm": 168,
+ "gap_s": 0.15,
+ "beats": [
+  {
+   "role": "HOOK",
+   "say": "Теперь можно узнать, почему твой последний рилс не зашёл.",
+   "dur_s": 3.04,
+   "visual": "(референс)",
+   "onscreen": "Теперь можно узнать, почему тв",
+   "visual_changes": 1
+  },
+  {
+   "role": "PROMISE",
+   "say": "С помощью простого плагина Claude Code.",
+   "dur_s": 2.14,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "FRICTION",
+   "say": "И он бесплатный.",
+   "dur_s": 0.94,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "PROOF",
+   "say": "Я знаю, о чём говорю.",
+   "dur_s": 1.02,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "PROOF",
+   "say": "10 моих рилсов набрали больше 6,5 миллиона просмотров,",
+   "dur_s": 3.68,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "PROOF",
+   "say": "а подписчиков у меня 239 тысяч.",
+   "dur_s": 2.54,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "ITEM",
+   "say": "Плагин называется Content Skills.",
+   "dur_s": 2.06,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "EXPLAIN",
+   "say": "Ты вставляешь свои цифры из Инстаграма,",
+   "dur_s": 1.92,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "EXPLAIN",
+   "say": "и он отвечает на вопросы, которые действительно важны.",
+   "dur_s": 2.86,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "EXAMPLE",
+   "say": "Почему люди ушли после первых трёх секунд?",
+   "dur_s": 2.24,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "EXAMPLE",
+   "say": "Почему отвалились в середине?",
+   "dur_s": 1.42,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "EXAMPLE",
+   "say": "И не занижает ли Инстаграм охват из-за неоригинального контента?",
+   "dur_s": 3.44,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "EXPLAIN",
+   "say": "Потом он подсказывает, что именно поменять и как проверить новую версию пробным рилсом, прежде чем публиковать её снова.",
+   "dur_s": 6.72,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  },
+  {
+   "role": "CTA",
+   "say": "Напиши в комментариях слово «контент» и я пришлю инструкцию.",
+   "dur_s": 3.22,
+   "visual": "(референс)",
+   "onscreen": "",
+   "visual_changes": 1
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Сценарий ролика (explainer) или серии (episode)",
+  "type": "object",
+  "required": [
+    "format",
+    "title",
+    "beats"
+  ],
+  "properties": {
+    "format": {
+      "enum": [
+        "explainer",
+        "episode"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "topic": {
+      "type": "string",
+      "description": "Тема одним предложением"
+    },
+    "audience": {
+      "type": "string",
+      "description": "Кто смотрит и что уже знает"
+    },
+    "takeaway": {
+      "type": "string",
+      "description": "Одна мысль, которую зритель унесёт. Если её нельзя сформулировать в 12 словах — тема слишком широкая"
+    },
+    "pattern": {
+      "enum": [
+        "list",
+        "problem-mechanism-example",
+        "myth-truth",
+        "before-after",
+        "question-answer",
+        "demo",
+        "story"
+      ]
+    },
+    "items_declared": {
+      "type": "integer",
+      "description": "Сколько пунктов обещано в хуке (для pattern=list)"
+    },
+    "target_s": {
+      "type": "number"
+    },
+    "wpm": {
+      "type": "number",
+      "default": 168
+    },
+    "gap_s": {
+      "type": "number",
+      "default": 0.14
+    },
+    "series": {
+      "type": "string",
+      "description": "id сериала (только для episode)"
+    },
+    "episode": {
+      "type": "integer"
+    },
+    "series_mode": {
+      "enum": [
+        "episodic",
+        "serial"
+      ]
+    },
+    "want": {
+      "type": "string",
+      "description": "Чего хочет герой в этой серии"
+    },
+    "obstacle": {
+      "type": "string",
+      "description": "Что мешает"
+    },
+    "uses_canon": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "adds_canon": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "fact": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "gags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "say"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "HOOK",
+              "PROMISE",
+              "FRICTION",
+              "PROOF",
+              "ITEM",
+              "EXPLAIN",
+              "EXAMPLE",
+              "TURN",
+              "RECAP",
+              "CTA",
+              "LOOP",
+              "CLIFF",
+              "SETUP",
+              "ESCALATE",
+              "GAG",
+              "PAYOFF"
+            ]
+          },
+          "speaker": {
+            "type": "string",
+            "description": "narrator или id персонажа из библии"
+          },
+          "say": {
+            "type": "string",
+            "description": "Текст для озвучки"
+          },
+          "onscreen": {
+            "type": "string",
+            "description": "Крупный текст на экране: не дублирует say целиком"
+          },
+          "visual": {
+            "type": "string",
+            "description": "Что видно: объект, действие, во что превращается предыдущий объект"
+          },
+          "visual_changes": {
+            "type": "integer",
+            "description": "Сколько раз внутри реплики меняется изображение"
+          },
+          "emotion": {
+            "type": "string"
+          },
+          "sfx": {
+            "type": "string"
+          },
+          "dur_s": {
+            "type": "number",
+            "description": "Если задано — вместо оценки по wpm"
+          },
+          "hold_s": {
+            "type": "number",
+            "description": "Длительность бита без речи"
+          }
+        }
+      }
+    },
+    "keyword": {
+      "type": "string",
+      "description": "Ключевое слово темы, звучит или видно не меньше 3 раз (S8)"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ссылка на каждую чужую цифру и факт"
+    },
+    "first_person_numbers": {
+      "type": "boolean",
+      "description": "Цифры — личный опыт автора"
+    },
+    "opens_threads": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "closes_threads": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "object",
+      "description": "Запасные хуки, source_text при адаптации, missing — каких фактов не хватает"
+    }
+  }
+}
