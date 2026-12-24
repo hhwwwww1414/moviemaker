@@ -12,6 +12,7 @@ FILM = None
 FILMS = {
     'edit': dict(frames=725, fps=30, first=7179, modules=('violet', 'demon', 'chamber', 'berserk', 'asta', 'battle', 'finale')),
     'cliff': dict(frames=240, fps=24, first=3750, modules=('cliff',)),
+    'ridge': dict(frames=240, fps=24, first=3750, modules=('ridge',)),
 }
 # цветокоррекция плана: 3 множителя и 3 сдвига RGB, измерены tools/fit_grade.py
 _g = pathlib.Path(__file__).with_name('grade.json')

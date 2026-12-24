@@ -4,7 +4,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sakuga import timeline as T, render as R, pen, post, rig
+from sakuga import timeline as T, render as R, pen, post, rig, heroes, vista
 
 T.load()
 MID = [(s.a + s.b) // 2 for s in T.SHOTS.values()]
@@ -85,6 +85,48 @@ class Cliff(unittest.TestCase):
 
     def test_films_do_not_mix(self):
         T.load('cliff'); self.assertNotIn('brow', T.SHOTS); T.load('edit'); self.assertNotIn('walk', T.SHOTS); self.assertEqual(T.FRAMES, 725)
+
+
+class Ridge(unittest.TestCase):
+    """Физика и анатомия сцены «Перевал»."""
+    @classmethod
+    def setUpClass(cls):
+        T.load('ridge'); from sakuga.shots import ridge; cls.r = ridge
+
+    @classmethod
+    def tearDownClass(cls): T.load('edit')
+
+    def test_ten_seconds_without_gaps(self):
+        self.assertEqual(T.FRAMES / T.FILMS['ridge']['fps'], 10); self.assertEqual({sum(s.a <= f < s.b for s in T.SHOTS.values()) for f in range(T.FRAMES)}, {1})
+
+    def test_reproducible(self):
+        for f in (30, 100, 135, 184, 215): self.assertTrue(np.array_equal(R.frame(f, .5, film='ridge'), R.frame(f, .5, film='ridge')), f)
+
+    def test_boots_stay_on_legs(self):
+        for pose, n in ((self.r.walk_pose, 82), (self.r.cut_pose, 94)):
+            for t in np.arange(0, n, .5):
+                P = pose(t); J = heroes.frame(P)
+                for F, d in ((P['footN'], -13), (P['footF'], 13)):
+                    L = np.hypot(*(heroes.sole(F)['ankle'] - J['hip'] - J['fw'] * d)); self.assertLessEqual(L, heroes.THIGH + heroes.SHIN + 1, (pose.__name__, t))
+
+    def test_planted_foot_moves_with_ground(self):
+        for t in np.arange(1, 15, .5):
+            a, b = (heroes.foot(k / self.r.PERIOD, self.r.STRIDE) for k in (t, t + .5)); self.assertAlmostEqual(a[0] - b[0], self.r.SP * .5, 6); self.assertEqual(a[1], 0)
+
+    def test_hands_reach_the_hilt(self):
+        for t in np.arange(0, 94, .5):
+            P = self.r.cut_pose(t); J = heroes.frame(P); H, a, _ = P['sword']; d = np.array((np.cos(np.radians(a)), np.sin(np.radians(a)))); m = heroes.UARM + heroes.FARM
+            self.assertLessEqual(np.hypot(*(H + d * 13 * P['grip2'] - J['shN'])), m + 3, t)
+            if P['grip2'] > .95: self.assertLessEqual(np.hypot(*(H - d * 19 - J['shF'])), m + 3, t)
+
+    def test_blade_path_is_one_continuous_arc(self):
+        q = [self.r.sword_at(t) for t in np.arange(19.5, 50, .25)]; a = np.array([s[1] for s in q]); H = np.array([s[0] for s in q])
+        self.assertGreaterEqual(np.diff(a[24:]).min(), -1e-6); v = np.hypot(*np.diff(H, axis=0).T); self.assertLess(np.abs(np.diff(v)).max(), 14)
+
+    def test_cut_rock_accelerates_and_rests(self):
+        X, c0, hits, *_ = self.r.fall(); v = np.diff(X[:, 0]); s = self.r.SLIP
+        self.assertTrue((np.diff(v[s + 1:s + 12]) > 0).all()); self.assertTrue(hits); self.assertLess(np.abs(np.diff(X[-6:], axis=0)).max(), .5)
+        a = X[-1, 2]; P = vista.UP - c0; low = (c0 + X[-1, :2] + P @ np.array(((np.cos(a), np.sin(a)), (-np.sin(a), np.cos(a)))))[:, 1].max(); self.assertLess(low, 7)
 
 
 class Geometry(unittest.TestCase):

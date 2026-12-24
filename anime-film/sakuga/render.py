@@ -45,6 +45,11 @@ def digest(module):
     return h.hexdigest()[:10]
 
 
+def _bake(j):
+    import importlib
+    getattr(importlib.import_module(j[0]), j[1])(); return j
+
+
 def _job(j):
     f, path, kw = j
     cv2.setNumThreads(1)
@@ -59,6 +64,10 @@ def render(frames, workers=None, **kw):
     film = kw.get('film') or T.FILM or 'edit'; kw['film'] = film; T.load(film)
     root = OUT / 'cache'; root.mkdir(parents=True, exist_ok=True)
     sig = f"{kw.get('scale', 1.5):g}" + ''.join(k[0] for k in ('cam', 'post', 'fx') if not kw.get(k, True))
+    for m in {s.module for s in T.SHOTS.values()}:            # физика считается до рендера, по процессу на расчёт
+        sims = getattr(sys.modules[m], 'SIMS', ())
+        if sims:
+            with ProcessPoolExecutor(len(sims)) as ex: list(ex.map(_bake, [(m, n) for n in sims]))
     dg, res = {}, {}
     for f in frames:
         s = T.at(f); m = s.module if s else ''

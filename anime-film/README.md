@@ -25,6 +25,22 @@ python tools/sfx_cliff.py out/cliff.wav
 python -m sakuga.render --film cliff --audio out/cliff.wav         # → out/cliff.mp4, 1920×1080, 24 к/с
 ```
 
+## Сцена «Перевал» (10 секунд)
+
+Оригинальные герои: мечник Рэн и каменный дух Уголёк идут через перевал, Рэн достаёт катану и разрубает валун.
+
+```
+python tools/sfx_ridge.py out/ridge.wav
+python -m sakuga.render --film ridge --audio out/ridge.wav         # → out/ridge.mp4, 1920×1080, 24 к/с
+```
+
+| Файл | Что внутри |
+|---|---|
+| `sakuga/heroes.py` | Рэн и Уголёк: головы, конечности одной формой, меч, плащ |
+| `sakuga/physics.py` | плавные дорожки поз, пряди и плащ, твёрдое тело с трением, осколки; расчёт хранится в `out/cache` |
+| `sakuga/vista.py` | небо, хребты, луг, валун и его разрез |
+| `sakuga/shots/ridge.py` | четыре плана сцены |
+
 ## Устройство
 
 | Модуль | Что делает |
