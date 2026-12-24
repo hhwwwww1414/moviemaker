@@ -1,0 +1,392 @@
+[
+ {
+  "id": "brow",
+  "start": 0,
+  "end": 66,
+  "frames": 66,
+  "start_s": 0.0,
+  "about": "",
+  "module": "violet",
+  "camera_keys": 16
+ },
+ {
+  "id": "profile",
+  "start": 66,
+  "end": 144,
+  "frames": 78,
+  "start_s": 2.2464,
+  "about": "",
+  "module": "violet",
+  "camera_keys": 5
+ },
+ {
+  "id": "iris",
+  "start": 144,
+  "end": 215,
+  "frames": 71,
+  "start_s": 4.8464,
+  "about": "",
+  "module": "violet",
+  "camera_keys": 3
+ },
+ {
+  "id": "arch",
+  "start": 215,
+  "end": 240,
+  "frames": 25,
+  "start_s": 7.2131,
+  "about": "",
+  "module": "violet",
+  "camera_keys": 7
+ },
+ {
+  "id": "crimson",
+  "start": 240,
+  "end": 256,
+  "frames": 16,
+  "start_s": 8.0464,
+  "about": "",
+  "module": "demon",
+  "camera_keys": 11
+ },
+ {
+  "id": "grin",
+  "start": 256,
+  "end": 271,
+  "frames": 15,
+  "start_s": 8.5798,
+  "about": "",
+  "module": "demon",
+  "camera_keys": 15
+ },
+ {
+  "id": "standoff",
+  "start": 271,
+  "end": 286,
+  "frames": 15,
+  "start_s": 9.0798,
+  "about": "",
+  "module": "demon",
+  "camera_keys": 12
+ },
+ {
+  "id": "grimace",
+  "start": 286,
+  "end": 293,
+  "frames": 7,
+  "start_s": 9.5798,
+  "about": "",
+  "module": "demon",
+  "camera_keys": 7
+ },
+ {
+  "id": "rush",
+  "start": 293,
+  "end": 300,
+  "frames": 7,
+  "start_s": 9.8131,
+  "about": "",
+  "module": "demon",
+  "camera_keys": 7
+ },
+ {
+  "id": "pupil",
+  "start": 300,
+  "end": 301,
+  "frames": 1,
+  "start_s": 10.0464,
+  "about": "",
+  "module": "demon",
+  "camera_keys": 1
+ },
+ {
+  "id": "blades",
+  "start": 301,
+  "end": 316,
+  "frames": 15,
+  "start_s": 10.0798,
+  "about": "",
+  "module": "demon",
+  "camera_keys": 12
+ },
+ {
+  "id": "laugh",
+  "start": 316,
+  "end": 331,
+  "frames": 15,
+  "start_s": 10.5798,
+  "about": "",
+  "module": "chamber",
+  "camera_keys": 11
+ },
+ {
+  "id": "eruption",
+  "start": 331,
+  "end": 347,
+  "frames": 16,
+  "start_s": 11.0798,
+  "about": "",
+  "module": "chamber",
+  "camera_keys": 14
+ },
+ {
+  "id": "smirk",
+  "start": 347,
+  "end": 362,
+  "frames": 15,
+  "start_s": 11.6131,
+  "about": "",
+  "module": "chamber",
+  "camera_keys": 15
+ },
+ {
+  "id": "wings",
+  "start": 362,
+  "end": 376,
+  "frames": 14,
+  "start_s": 12.1131,
+  "about": "",
+  "module": "chamber",
+  "camera_keys": 13
+ },
+ {
+  "id": "stare",
+  "start": 376,
+  "end": 392,
+  "frames": 16,
+  "start_s": 12.5798,
+  "about": "",
+  "module": "chamber",
+  "camera_keys": 16
+ },
+ {
+  "id": "shadow",
+  "start": 392,
+  "end": 407,
+  "frames": 15,
+  "start_s": 13.1131,
+  "about": "",
+  "module": "chamber",
+  "camera_keys": 12
+ },
+ {
+  "id": "teeth",
+  "start": 407,
+  "end": 422,
+  "frames": 15,
+  "start_s": 13.6131,
+  "about": "",
+  "module": "berserk",
+  "camera_keys": 14
+ },
+ {
+  "id": "crouch",
+  "start": 422,
+  "end": 438,
+  "frames": 16,
+  "start_s": 14.1131,
+  "about": "",
+  "module": "berserk",
+  "camera_keys": 14
+ },
+ {
+  "id": "roar",
+  "start": 438,
+  "end": 452,
+  "frames": 14,
+  "start_s": 14.6464,
+  "about": "",
+  "module": "berserk",
+  "camera_keys": 14
+ },
+ {
+  "id": "recoil",
+  "start": 452,
+  "end": 467,
+  "frames": 15,
+  "start_s": 15.1131,
+  "about": "",
+  "module": "berserk",
+  "camera_keys": 14
+ },
+ {
+  "id": "ring",
+  "start": 467,
+  "end": 483,
+  "frames": 16,
+  "start_s": 15.6131,
+  "about": "",
+  "module": "berserk",
+  "camera_keys": 14
+ },
+ {
+  "id": "vision",
+  "start": 483,
+  "end": 498,
+  "frames": 15,
+  "start_s": 16.1464,
+  "about": "",
+  "module": "berserk",
+  "camera_keys": 5
+ },
+ {
+  "id": "alarm",
+  "start": 498,
+  "end": 513,
+  "frames": 15,
+  "start_s": 16.6464,
+  "about": "",
+  "module": "asta",
+  "camera_keys": 13
+ },
+ {
+  "id": "resolve",
+  "start": 513,
+  "end": 529,
+  "frames": 16,
+  "start_s": 17.1464,
+  "about": "",
+  "module": "asta",
+  "camera_keys": 16
+ },
+ {
+  "id": "grasp",
+  "start": 529,
+  "end": 544,
+  "frames": 15,
+  "start_s": 17.6798,
+  "about": "",
+  "module": "asta",
+  "camera_keys": 15
+ },
+ {
+  "id": "hilt",
+  "start": 544,
+  "end": 558,
+  "frames": 14,
+  "start_s": 18.1798,
+  "about": "",
+  "module": "asta",
+  "camera_keys": 13
+ },
+ {
+  "id": "slash",
+  "start": 558,
+  "end": 574,
+  "frames": 16,
+  "start_s": 18.6464,
+  "about": "",
+  "module": "asta",
+  "camera_keys": 15
+ },
+ {
+  "id": "clash",
+  "start": 574,
+  "end": 589,
+  "frames": 15,
+  "start_s": 19.1798,
+  "about": "",
+  "module": "battle",
+  "camera_keys": 11
+ },
+ {
+  "id": "guard",
+  "start": 589,
+  "end": 604,
+  "frames": 15,
+  "start_s": 19.6798,
+  "about": "",
+  "module": "battle",
+  "camera_keys": 14
+ },
+ {
+  "id": "ice",
+  "start": 604,
+  "end": 618,
+  "frames": 14,
+  "start_s": 20.1798,
+  "about": "",
+  "module": "battle",
+  "camera_keys": 14
+ },
+ {
+  "id": "reach",
+  "start": 618,
+  "end": 634,
+  "frames": 16,
+  "start_s": 20.6464,
+  "about": "",
+  "module": "battle",
+  "camera_keys": 14
+ },
+ {
+  "id": "rift",
+  "start": 634,
+  "end": 649,
+  "frames": 15,
+  "start_s": 21.1798,
+  "about": "",
+  "module": "battle",
+  "camera_keys": 15
+ },
+ {
+  "id": "burst",
+  "start": 649,
+  "end": 664,
+  "frames": 15,
+  "start_s": 21.6798,
+  "about": "",
+  "module": "finale",
+  "camera_keys": 14
+ },
+ {
+  "id": "pivot",
+  "start": 664,
+  "end": 679,
+  "frames": 15,
+  "start_s": 22.1798,
+  "about": "",
+  "module": "finale",
+  "camera_keys": 15
+ },
+ {
+  "id": "brace",
+  "start": 679,
+  "end": 694,
+  "frames": 15,
+  "start_s": 22.6798,
+  "about": "",
+  "module": "finale",
+  "camera_keys": 15
+ },
+ {
+  "id": "sweep",
+  "start": 694,
+  "end": 709,
+  "frames": 15,
+  "start_s": 23.1798,
+  "about": "",
+  "module": "finale",
+  "camera_keys": 14
+ },
+ {
+  "id": "abyss",
+  "start": 709,
+  "end": 723,
+  "frames": 14,
+  "start_s": 23.6798,
+  "about": "",
+  "module": "finale",
+  "camera_keys": 11
+ },
+ {
+  "id": "black",
+  "start": 723,
+  "end": 725,
+  "frames": 2,
+  "start_s": 24.1464,
+  "about": "",
+  "module": "finale",
+  "camera_keys": 0
+ }
+]

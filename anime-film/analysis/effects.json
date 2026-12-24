@@ -1,0 +1,25 @@
+{
+ "original_animation": {
+  "held_drawings": "рисунок персонажа живёт на холдах 2–6 кадров; фон движется каждый кадр",
+  "fx": {
+   "violet_clouds": {"frames": [66, 240], "code": "shots/violet.py"},
+   "ink_and_flesh_tentacles": {"frames": [[331, 347], [709, 723]], "code": "shots/chamber.py, shots/finale.py"},
+   "ring_flash": {"frames": [475, 481], "code": "shots/berserk.py ring"},
+   "sparks": {"frames": [574, 604], "code": "shots/battle.py sparks"},
+   "cracks": {"frames": [634, 649], "code": "shots/battle.py rift"},
+   "white_ribbons": {"frames": [649, 664], "code": "shots/finale.py burst"},
+   "white_flash_shapes": {"frames": [709, 715], "code": "shots/finale.py WHITE"},
+   "dust": {"frames": [679, 709], "code": "scenery.smoke"}
+  }
+ },
+ "added_in_edit": {
+  "whip_pan_zoom_roll": {"frames": [240, 709], "code": "@shot(camera=…), post.camera"},
+  "mirror_edge_tiling": {"note": "края кадра отражаются при рывке", "code": "post.camera BORDER_REFLECT_101"},
+  "motion_blur": {"note": "только на рывках", "code": "post.camera CRISP/LONGEST"},
+  "rgb_shift": {"px_at_1280": [1.5, 4.6], "code": "post.finish ca"},
+  "red_mist_transition": {"frames": [[618, 624], [630, 634]], "code": "shots/battle.py reach"},
+  "inset_frame": {"frames": [483, 498], "code": "shots/berserk.py vision"},
+  "fade_to_black": {"frames": [716, 725], "code": "abyss gain, black"},
+  "watermark": {"text": "Just_me", "reproduced": false}
+ }
+}
