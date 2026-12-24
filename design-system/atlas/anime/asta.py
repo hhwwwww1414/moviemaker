@@ -40,7 +40,7 @@ def head(t,yaw=0,mouth=0,anger=1,infected=False):
         if yaw<-.6:draw('-37 11 L-52 27 -32 30',skin,edge,1.2)
         with pose(0,47,1,-yaw*9):
             if mouth<.1:
-                draw('-30 -3 Q-6 7 27 -6 Q-9 13 -30 -3',edge)
+                draw('-30 -3 Q-6 7 27 -6 Q-9 13 -30 -3' if 664<=t<680 or t>=695 else '-24 3 Q-5 -4 22 3 Q-7 0 -24 3',edge)
                 trace('-12 9 L3 10',shadow)
             else:
                 h=7+32*mouth
@@ -94,8 +94,6 @@ def fist(t,z=1):
         draw('-35 20 L-35 -19 Q-32 -31 -21 -24 L6 -9 Q4 5 -9 4 L-19 0 -15 12',skin,edge,1.5)
 
 def sword(x,y,r,z=1):
-    if 590<=f<604:
-        with pose(488,82,1,-9):oval(0,0,178,54,'0b0b09')
     with pose(x,y,z,r):
         draw('-12 35 L-9 -104 9 -106 12 35Z','171815',edge,1)
         for k in range(9):trace(f'-9 {-99+k*12}'+f' 10 {-94+k*12}','514532',3)
@@ -152,6 +150,8 @@ def action(f):
         torso(f,back)
         if 574<=f<590:
             with pose(1,-28,.71):draw('-68 39 L-83 -49 -119 -54 -76 -69 -84 -116 -43 -93 -45 -169 -7 -117 53 -158 42 -118 103 -133 71 -84 115 -79 62 -26 58 38','595141',edge,3)
+            draw('-41 -67 L-9 -144 -17 -91 35 -133 19 -88 67 -108 24 -61 M-50 -54 L46 -63 37 -42 -47 -34','a99c77')
+            draw('-59 -48 L43 -70 43 -48 -59 -30','23201b')
         else:
             with pose(-33 if back else 0,-51 if back else -64,.68 if back else .64,-r*.55+sin(.46*f)*3):
                 head(f,-.68 if back else -.12, (.68+.3*cos(f*.6)) if f<544 else (.27 if f<574 else 0))
@@ -168,5 +168,6 @@ def action(f):
             for k in range(13):
                 a=k*2.39+t*.42
                 trace(f'{181*cos(a)} {43*sin(a)} L{208*cos(a-.39)} {48*sin(a-.39)}','99faca63',1)
+
 
 

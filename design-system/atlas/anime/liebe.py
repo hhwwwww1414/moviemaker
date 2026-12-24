@@ -86,3 +86,99 @@ def profile(t,light=False):
             trace('311 74 Q320 127 344 163 M480 43 Q508 99 520 161 M538 159 L548 217 M342 76 Q328 111 347 157',plum,1)
         horn(623,-7,.86,25)
 
+
+bone='e2d6b8'
+umber='504336'
+ash='645644'
+coal='0c0b09'
+
+def jaws(opening,grim):
+    width=63 if grim else 116
+    for side in (-1,1):
+        with pose(w=side*width/116):
+            trace('95 -8 Q119 -28 123 10 M103 -8 Q113 -12 117 2',umber,2)
+    with pose(w=width/116):
+        h=11 if grim else 76+opening*88
+        top=-12 if grim else 31
+        # Height controls the gap between teeth.
+        # Symmetric upper gum, tapered jaw.
+        outline=f'-114 0 Q0 {2*top} 114 0 C62 {h*.84} 29 {h} 0 {h} C-30 {h} -69 {h*.83} -114 0Z'
+        draw(outline,grad(0,0,13,h,'1a1111','110a0b','9e5749'),umber,4)
+        with pose():
+            ink.canvas.clipPath(contour(outline),doAntiAlias=True)
+            if opening>.3:draw(f'-80 {h*.67} Q-43 {h*.45} 0 {h*.78} Q47 {h*.64} 58 {h} L-62 {h}','a9615b')
+            for j in range(13):
+                x=-114+17.54*j
+                v=1-((x+9)/114)**2
+                y=top*v
+                bottom=h*(1-(abs(x+9)/114)**1.48) if not grim else 12*v
+                d=(bottom-y)*(.91 if opening<.2 else .36)
+                draw(f'{x-2} {y-10} L{x+19} {y-9} {x+6} {y+d+3}Z','eee2ca',umber,1.35)
+                draw(f'{x+6} {bottom+9} L{x+17} {bottom-d} {x+25} {bottom+10}Z',bone,umber,1.3)
+        trace(outline,umber,2.4)
+        trace(f'-29 {h+6} Q1 {h+14} 21 {h+5}',ash)
+
+def mask(t,yaw=0,opening=0,grim=False,bent=0):
+    # Local origin between pupils. Jaw shifts independently of temples.
+    jaw=(143 if grim else 177)+opening*89
+    u=75*yaw
+    draw('-92 39 L-114 234 -156 273 -92 266 -67 349 81 324 128 257 98 246 88 47',ash,coal,3)
+    draw('-85 81 Q-70 240 -142 271 L-84 251 -72 266 -68 316 -51 255 -26 280 -49 249 -46 153 M74 103 L102 245 126 263 95 258 72 298 42 261',bone)
+    for w in (-1,1):
+        with pose(0,0,1,0,w):
+            draw('89 -139 Q191 -189 295 -238 Q271 -162 213 -143 L316 -146 Q257 -73 218 -71 L280 -40 220 -23 276 31 204 29 249 74 183 57 210 106 133 84',ash,umber,2)
+            draw('152 -124 Q219 -155 289 -229 Q257 -155 152 -124 M185 -106 L310 -144 224 -99 M208 0 L268 26 200 15 M162 47 L245 72 170 63',bone)
+            draw('126 -10 L252 -72 213 31 146 55',bone,umber,2)
+            draw('143 1 L230 -53 203 4 200 -23 181 -1 196 20 154 33',ash)
+    draw(f'-162 -115 L162 -111 160 36 145 88 Q{u+32} {jaw} {u} {jaw} Q{u-22} {jaw} -128 86 L-151 29Z',grad(-100,48,146,56,'dfcfb4','e7d8bd','b9a48d'),umber,2)
+    draw(f'-165 -128 L172 -114 148 28 93 47 {u} 26 -68 46 -147 14 M-130 84 Q{u} {jaw+8} {u+16} {jaw-5} L-16 {jaw+29}',ash)
+    with pose(u,0):
+        for w in (-1,1):
+            with pose(0,0,1,0,w*(1-.48*yaw*w)):
+                draw('24 17 Q52 -57 155 -74 Q142 36 24 17',coal,umber,2)
+                trace('33 24 Q113 44 147 -20 M44 27 Q76 36 114 19 M60 -33 L98 -68',ash,1.5)
+                draw('97 -22 L110 -87 133 -144 119 -77 111 -21 127 14 122 39 150 73 175 163 217 201 255 341 202 329 184 218 144 166 130 81 105 53 109 20 95 -4',coal)
+                slit(84+sin(t*.3)*4,-9+bent*5,.4+.055*cos(t*.5),15)
+        draw(f'0 22 L{-5+yaw*26} 55 {yaw*44-12} 64 6 72 16 61 {yaw*44} 56',umber)
+        with pose(-yaw*12,74 if grim else 68,1,0,1-.43*yaw):jaws(opening,grim)
+        if bent:hatch(-4,37,62,15,54,'77534134',.23)
+    for w in (-1,1):
+        with pose(0,0,1,0,w):
+            draw('0 -160 L127 -203 176 -112 Q203 -89 274 -91 Q195 -42 131 -59 L176 -9 Q123 -36 66 -105 L19 -17',ash)
+            draw('0 -164 L156 -182 Q194 -101 282 -97 Q178 -74 72 -133 Q136 -69 234 -44 Q122 -48 60 -86',bone,umber,1)
+            trace('98 -122 Q151 -81 249 -94 M98 -93 Q140 -61 212 -51',ash)
+            with pose(173,-95,.79,-18,w=1):
+                draw('-48 -66 C28 -148 118 -64 96 4 Q80 42 17 26 Q-18 17 -54 58 Q-51 8 -35 -6 Q-75 -25 -48 -66',grad(-47,-67,7,32,'13120d','252119','080907'),coal,2)
+                draw('-46 28 Q-24 -32 23 -16 L68 -42 52 -9 Q-5 -16 -46 28','33291e')
+    with pose(u*.74,0,1,3*sin(t*.4)):
+        draw('-129 -329 L-40 -232 -5 -352 35 -201 116 -312 92 -190 200 -229 102 -150 123 -83 61 -144 Q92 -75 93 -27 L54 -71 30 25 8 -3 13 42 Q-61 -24 -81 -132 Q-95 -71 -148 -43 L-117 -124 -225 -171 -91 -164Z',ash,umber,2)
+        draw('-130 -329 L-43 -229 -5 -351 32 -207 115 -311 83 -169 189 -221 102 -155 117 -102 59 -145 82 -49 Q48 -88 32 -141 Q46 -16 13 37 Q-8 -14 -34 -118 L-12 -37 -72 -126 -145 -51 -103 -131 -218 -169 -76 -150Z',bone,umber,1.4)
+        draw('9 29 Q-38 -79 -34 -130 Q4 -48 9 29 M34 -171 Q33 -29 18 24 Q57 -52 34 -171 M-90 -152 L-123 -282 -66 -155',ash)
+        trace('-67 -141 Q-33 -54 1 11 M-2 -305 L-21 -197 M35 -174 Q55 -94 27 -3 M-71 -143 L-119 -80 M79 -164 L96 -248',umber)
+
+def wing(t,w):
+    with pose(0,0,1,5*sin(t*.23)*w,w):
+        draw('38 23 Q154 -93 224 -165 Q369 -264 660 -308 Q520 -273 484 -181 L462 -204 439 -163 394 -182 327 -74 314 -112 272 -64 245 -68 222 -19 187 -44 142 6 100 57','0e0a0f')
+        for k in range(18):
+            with pose(151+k*18,-32-k*9,1,15*sin(t*.33+k)):
+                draw('0 0 L36 -44 32 -15 20 38 12 27 3 55','100c10')
+def devil(t,reach=.2):
+    for w in [-1,1]:wing(t,w)
+    trace('14 137 C-307 -44 -392 316 -79 202 Q63 163 212 329',black,5)
+    for w in (-1,1):
+        with pose(0,0,1,0,w):
+            draw('0 101 L86 127 179 289 237 351 208 390 147 356 44 218 0 209',coal)
+            with pose(62,23,1,-reach*52+7*sin(t*.34)):
+                draw('-23 4 Q19 -38 44 18 L90 83 137 177 97 202 48 109 11 72',coal)
+                claw(120,180,t)
+    draw('-89 1 Q-122 -12 -38 -48 L53 -46 Q114 -11 81 37 L59 92 90 166 -84 180 -62 79',coal)
+    with pose(0,-80,.36,9*sin(t*.21)):mask(t,.23,.49)
+
+def claw(x,y,t,z=1):
+    with pose(x,y,z,-29+4*sin(t*.65)):
+        draw('-19 -9 Q-10 -25 24 -13 L44 21 22 47 -16 40Z',black)
+        for k in range(5):
+            with pose(-17+12*k,24,1,27-19*k+5*sin(k+t*.44)):
+                draw('-7 -4 Q-14 40 22 53 Q5 33 8 4 L2 -12',black)
+
+
