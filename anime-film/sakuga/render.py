@@ -19,8 +19,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent / 'out'
 
 
-def frame(f, scale=1.5, cam=True, post=True, fx=True):
-    if not T.SHOTS: T.load()
+def frame(f, scale=1.5, cam=True, post=True, fx=True, film=None):
+    if film or not T.SHOTS: T.load(film or 'edit')
     s = T.at(f)
     p = Pen(scale, seed=s.a if s else 0)
     p.fx = fx
@@ -56,7 +56,7 @@ def _job(j):
 
 def render(frames, workers=None, **kw):
     """Рендерит недостающие кадры в кэш и возвращает {кадр: путь}."""
-    T.load()
+    film = kw.get('film') or T.FILM or 'edit'; kw['film'] = film; T.load(film)
     root = OUT / 'cache'; root.mkdir(parents=True, exist_ok=True)
     sig = f"{kw.get('scale', 1.5):g}" + ''.join(k[0] for k in ('cam', 'post', 'fx') if not kw.get(k, True))
     dg, res = {}, {}
@@ -80,22 +80,28 @@ def encode(paths, out, audio=None, crf=15):
     import av
     fs = sorted(paths); h, w = cv2.imread(str(paths[fs[0]])).shape[:2]
     o = av.open(str(out), 'w')
-    v = o.add_stream('libx264', rate=30)
+    F = T.FILMS[T.FILM]; step = T.TIME_BASE // F['fps']
+    v = o.add_stream('libx264', rate=F['fps'])
     v.width, v.height, v.pix_fmt = w, h, 'yuv420p'
     v.options = {'crf': str(crf), 'preset': 'medium', 'tune': 'animation'}
     tb = Fraction(1, T.TIME_BASE)
     v.codec_context.time_base = tb
     src = av.open(audio) if audio else None
-    if src: a_in = src.streams.audio[0]; a = o.add_stream_from_template(a_in)
+    pcm = src and src.streams.audio[0].codec_context.name.startswith('pcm')      # WAV кодируем, готовую дорожку копируем
+    if src: a_in = src.streams.audio[0]; a = o.add_stream('aac', rate=a_in.rate, layout='stereo', bit_rate=192000) if pcm else o.add_stream_from_template(a_in)
     for f in fs:
         im = cv2.imread(str(paths[f]))
         fr = av.VideoFrame.from_ndarray(im, format='bgr24').reformat(
             format='yuv420p', dst_colorspace='ITU709', dst_color_range='MPEG')
-        fr.pts = 0 if f == fs[0] else (f - fs[0]) * 3000 + (T.FIRST_HOLD - 3000 if fs[0] == 0 else 0)
+        fr.pts = 0 if f == fs[0] else (f - fs[0]) * step + (F['first'] - step if fs[0] == 0 else 0)
         fr.time_base = tb
         for k in v.encode(fr): o.mux(k)
     for k in v.encode(): o.mux(k)
-    if src and fs[0] == 0:
+    if pcm and fs[0] == 0:
+        for fr in src.decode(a_in):
+            for k in a.encode(fr): o.mux(k)
+        for k in a.encode(None): o.mux(k)
+    elif src and fs[0] == 0:
         for k in src.demux(a_in):
             if k.dts is not None: k.stream = a; o.mux(k)
     o.close(); print(out)
@@ -112,14 +118,14 @@ def sheet(paths, out, cols=4, w=480):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument('--frame', type=int); a.add_argument('--shot'); a.add_argument('--range')
+    a.add_argument('--film', default='edit', choices=list(T.FILMS)); a.add_argument('--frame', type=int); a.add_argument('--shot'); a.add_argument('--range')
     a.add_argument('--step', type=int, default=1); a.add_argument('--scale', type=float, default=1.5)
     a.add_argument('--preview', action='store_true', help='масштаб 0.5')
     a.add_argument('--no-camera', action='store_true'); a.add_argument('--no-post', action='store_true')
     a.add_argument('--no-fx', action='store_true', help='без частиц, дыма и ауры')
     a.add_argument('--audio'); a.add_argument('--out'); a.add_argument('--sheet'); a.add_argument('--workers', type=int)
-    o = a.parse_args(); T.load()
-    kw = dict(scale=.5 if o.preview else o.scale, cam=not o.no_camera, post=not o.no_post, fx=not o.no_fx)
+    o = a.parse_args(); T.load(o.film)
+    kw = dict(scale=.5 if o.preview else o.scale, cam=not o.no_camera, post=not o.no_post, fx=not o.no_fx, film=o.film)
     if o.frame is not None:
         cv2.imwrite(o.out or str(OUT / f'frame-{o.frame:04d}.png'), frame(o.frame, **kw)[..., ::-1]); return
     r = range(T.FRAMES)
@@ -127,7 +133,7 @@ def main():
     if o.range: x, y = map(int, o.range.split(':')); r = range(x, y)
     paths = render(r[::o.step], o.workers, **kw)
     if o.sheet: sheet(paths, o.sheet)
-    elif o.step == 1: encode(paths, o.out or OUT / f"{o.shot or 'reconstruction'}.mp4", o.audio)
+    elif o.step == 1: encode(paths, o.out or OUT / f"{o.shot or ('reconstruction' if o.film == 'edit' else o.film)}.mp4", o.audio)
 
 
 if __name__ == '__main__': main()

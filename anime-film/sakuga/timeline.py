@@ -6,7 +6,13 @@ from .mathx import lerp
 FRAMES = 725
 FIRST_HOLD = 7179          # первый кадр референса длится 7179/90000 с, остальные — 3000
 TIME_BASE = 90000
-SHOTS = {}
+SHOTS = {}                 # планы активного фильма
+REG = {}                   # все объявленные планы по модулям
+FILM = None
+FILMS = {
+    'edit': dict(frames=725, fps=30, first=7179, modules=('violet', 'demon', 'chamber', 'berserk', 'asta', 'battle', 'finale')),
+    'cliff': dict(frames=240, fps=24, first=3750, modules=('cliff',)),
+}
 # цветокоррекция плана: 3 множителя и 3 сдвига RGB, измерены tools/fit_grade.py
 _g = pathlib.Path(__file__).with_name('grade.json')
 GRADE = json.loads(_g.read_text('utf8')) if _g.exists() else {}
@@ -51,14 +57,18 @@ def cam(text):
 
 def shot(id, a, b, camera='', shutter=.3, **post):
     def deco(fn):
-        SHOTS[id] = Shot(id, a, b, fn, cam(camera), post, shutter, fn.__module__)
+        REG.setdefault(fn.__module__.rsplit('.', 1)[-1], {})[id] = Shot(id, a, b, fn, cam(camera), post, shutter, fn.__module__)
         return fn
     return deco
 
 
-def load():
-    for m in ('violet', 'demon', 'chamber', 'berserk', 'asta', 'battle', 'finale'):
-        importlib.import_module(f'.shots.{m}', __package__)
+def load(film='edit'):
+    """Делает фильм активным; повторный вызов с тем же именем ничего не меняет."""
+    global FILM, FRAMES
+    if film != FILM:
+        FILM, FRAMES = film, FILMS[film]['frames']; SHOTS.clear()
+        for m in FILMS[film]['modules']:
+            importlib.import_module(f'.shots.{m}', __package__); SHOTS.update(REG[m])
     return SHOTS
 
 

@@ -4,7 +4,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sakuga import timeline as T, render as R, pen, post
+from sakuga import timeline as T, render as R, pen, post, rig
 
 T.load()
 MID = [(s.a + s.b) // 2 for s in T.SHOTS.values()]
@@ -67,6 +67,24 @@ class Render(unittest.TestCase):
                     tb = c.streams.video[0].time_base; pts = [round(float(x.pts * tb) * T.TIME_BASE) for x in c.decode(video=0)]
                 self.assertEqual(pts, [0, 7179, 10179, 13179])
             finally: R.OUT = old
+
+
+class Cliff(unittest.TestCase):
+    def tearDown(self): T.load('edit')
+
+    def test_ten_seconds_without_gaps(self):
+        T.load('cliff'); self.assertEqual(T.FRAMES / T.FILMS['cliff']['fps'], 10)
+        self.assertEqual({sum(s.a <= f < s.b for s in T.SHOTS.values()) for f in range(T.FRAMES)}, {1})
+
+    def test_reproducible(self):
+        for f in (40, 110, 145, 206, 230): self.assertTrue(np.array_equal(R.frame(f, .5, film='cliff'), R.frame(f, .5, film='cliff')), f)
+
+    def test_standing_foot_does_not_slide(self):
+        v = rig.speed_of(80, 26); x = [rig.walk(f / 26)[0] + v * f for f in range(15)]
+        self.assertLess(max(x) - min(x), 1e-6)
+
+    def test_films_do_not_mix(self):
+        T.load('cliff'); self.assertNotIn('brow', T.SHOTS); T.load('edit'); self.assertNotIn('walk', T.SHOTS); self.assertEqual(T.FRAMES, 725)
 
 
 class Geometry(unittest.TestCase):
