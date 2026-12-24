@@ -1,0 +1,275 @@
+[
+  {
+    "id": "brow",
+    "range": [
+      0,
+      66
+    ]
+  },
+  {
+    "id": "profile",
+    "range": [
+      66,
+      144
+    ]
+  },
+  {
+    "id": "iris",
+    "range": [
+      144,
+      215
+    ]
+  },
+  {
+    "id": "arch",
+    "range": [
+      215,
+      240
+    ]
+  },
+  {
+    "id": "crimson",
+    "range": [
+      240,
+      257
+    ]
+  },
+  {
+    "id": "grin",
+    "range": [
+      257,
+      271
+    ]
+  },
+  {
+    "id": "standoff",
+    "range": [
+      271,
+      286
+    ]
+  },
+  {
+    "id": "grimace",
+    "range": [
+      286,
+      293
+    ]
+  },
+  {
+    "id": "rush",
+    "range": [
+      293,
+      300
+    ]
+  },
+  {
+    "id": "pupil",
+    "range": [
+      300,
+      303
+    ]
+  },
+  {
+    "id": "blades",
+    "range": [
+      303,
+      316
+    ]
+  },
+  {
+    "id": "laugh",
+    "range": [
+      316,
+      331
+    ]
+  },
+  {
+    "id": "eruption",
+    "range": [
+      331,
+      347
+    ]
+  },
+  {
+    "id": "smirk",
+    "range": [
+      347,
+      361
+    ]
+  },
+  {
+    "id": "wings",
+    "range": [
+      361,
+      376
+    ]
+  },
+  {
+    "id": "stare",
+    "range": [
+      376,
+      392
+    ]
+  },
+  {
+    "id": "shadow",
+    "range": [
+      392,
+      407
+    ]
+  },
+  {
+    "id": "teeth",
+    "range": [
+      407,
+      422
+    ]
+  },
+  {
+    "id": "crouch",
+    "range": [
+      422,
+      437
+    ]
+  },
+  {
+    "id": "roar",
+    "range": [
+      437,
+      452
+    ]
+  },
+  {
+    "id": "recoil",
+    "range": [
+      452,
+      467
+    ]
+  },
+  {
+    "id": "ring",
+    "range": [
+      467,
+      483
+    ]
+  },
+  {
+    "id": "vision",
+    "range": [
+      483,
+      498
+    ]
+  },
+  {
+    "id": "alarm",
+    "range": [
+      498,
+      513
+    ]
+  },
+  {
+    "id": "resolve",
+    "range": [
+      513,
+      529
+    ]
+  },
+  {
+    "id": "grasp",
+    "range": [
+      529,
+      544
+    ]
+  },
+  {
+    "id": "hilt",
+    "range": [
+      544,
+      558
+    ]
+  },
+  {
+    "id": "slash",
+    "range": [
+      558,
+      574
+    ]
+  },
+  {
+    "id": "clash",
+    "range": [
+      574,
+      590
+    ]
+  },
+  {
+    "id": "guard",
+    "range": [
+      590,
+      604
+    ]
+  },
+  {
+    "id": "ice",
+    "range": [
+      604,
+      619
+    ]
+  },
+  {
+    "id": "reach",
+    "range": [
+      619,
+      635
+    ]
+  },
+  {
+    "id": "rift",
+    "range": [
+      635,
+      650
+    ]
+  },
+  {
+    "id": "burst",
+    "range": [
+      650,
+      664
+    ]
+  },
+  {
+    "id": "pivot",
+    "range": [
+      664,
+      680
+    ]
+  },
+  {
+    "id": "brace",
+    "range": [
+      680,
+      695
+    ]
+  },
+  {
+    "id": "sweep",
+    "range": [
+      695,
+      709
+    ]
+  },
+  {
+    "id": "abyss",
+    "range": [
+      709,
+      723
+    ]
+  },
+  {
+    "id": "black",
+    "range": [
+      723,
+      725
+    ]
+  }
+]
