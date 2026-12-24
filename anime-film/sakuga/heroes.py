@@ -225,11 +225,20 @@ def arm(p, sh, h, side, far=False):
 BLADE, HILT = 214., 62.
 
 
+G0 = HILT * .5 + 6                                   # где начинается клинок
+TIP = (G0 + BLADE, -9.)
+# местные координаты: +y — сторона, которой клинок идёт в ударе. Лезвие выпуклое и смотрит туда, обух вогнутый — сзади
+SPINE = ((G0, -6.), (G0 + BLADE * .5, -.5), (G0 + BLADE * .82, -4.), TIP)
+EDGE = ((G0, 6.), (G0 + BLADE * .5, 10.5), (G0 + BLADE * .8, 7.), (G0 + BLADE - 13, 1.5), TIP)
+RIDGE = ((G0, .5), (G0 + BLADE * .5, 4.5), (G0 + BLADE * .82, .5), (G0 + BLADE - 17, -2.8), TIP)      # грань между обухом и лезвием
+
+
 def katana(p, H, ang, k=1.):
-    """Меч целиком. H — середина рукояти, ang — направление острия; лёгкий изгиб (сори) обухом назад."""
+    """Меч целиком. H — середина рукояти, ang — направление острия."""
+    s = lambda q: ' '.join(f'{x:.1f},{y:.1f}' for x, y in q)
     with p.move(H[0], H[1], k, ang, (0, 0)):
-        g = HILT * .5 + 6; L = g + BLADE; b = f'{g},-6! {g + BLADE * .5},-10 {L - 16},-7 {L},0! {L - 10},4 {g + BLADE * .5},0 {g},6!'
-        p.fill(b, '#dfe9f2'); p.fill(f'{g},-6! {g + BLADE * .5},-10 {L - 16},-7 {L},0! {L - 24},-3 {g + BLADE * .5},-5.5 {g},0!', '#66708a'); p.fill(b, '#ffffff', 2.4, a=0)
+        g = G0; shape = lambda low: s(SPINE[:1]) + '! ' + s(SPINE[1:-1]) + ' ' + s(SPINE[-1:]) + '! ' + s(low[1:-1][::-1]) + ' ' + s(low[:1]) + '!'
+        p.fill(shape(EDGE), '#eef5fa'); p.fill(shape(RIDGE), '#66708a'); line(p, p.path(shape(EDGE)), 2.2)
         p.fill(f'{g},-8! {g + 13},-9! {g + 13},7! {g},8!', '#d8a94a', 2)
         handle(p)
 

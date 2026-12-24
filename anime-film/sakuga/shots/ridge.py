@@ -21,7 +21,7 @@ TAILS = ((205, 1., 'hair', (0, 0)), (168, .72, 'hair2', (-3, 3)), (130, .55, 'ha
 def blink(f, *at): return max([max(0, 1 - abs(f - a) / 2.4) for a in at] + [0])
 
 
-def tip_of(sw): a = math.radians(sw[1]); return V(*sw[0]) + V(math.cos(a), math.sin(a)) * (K.HILT * .5 + 6 + K.BLADE)
+def tip_of(sw): return V(*sw[0]) + K.rot(V(*K.TIP), sw[1])
 
 
 def soft(pose, frames, wind):
@@ -111,8 +111,8 @@ def hilt_shot(p, f, n):
     piece(p, ['118,408! 604,360! 652,510! 110,566!'], C['trim'], C['trim2'], 5, (10, -22)); p.lines('126,452 380,428 618,400|122,500 380,480 634,448', 4, C['trim2'])
     with p.move(610, 452 + br + jolt, 1, -14, (0, 0)):
         d = keys(n, (0, 0.), (9, 1.), ease=lambda t: 1 - (1 - t) ** 2.4)
-        # клинок с золочёной муфтой, выдвинутый большим пальцем
-        p.fill(f'-20,-23! {o + 6},-24! {o + 6},21! -20,20!', '#dfe9f2', 4); p.fill(f'-20,-23! {o + 6},-24! {o + 6},-4! -20,-4!', '#66708a'); p.fill(f'{o - 24},-25! {o + 6},-26! {o + 6},23! {o - 24},22!', '#d8a94a', 3.4)
+        # клинок с золочёной муфтой, выдвинутый большим пальцем; в ножнах катану носят лезвием вверх
+        p.fill(f'-20,-23! {o + 6},-24! {o + 6},21! -20,20!', '#dfe9f2', 4); p.fill(f'-20,3! {o + 6},3! {o + 6},21! -20,20!', '#66708a'); p.fill(f'{o - 24},-25! {o + 6},-26! {o + 6},23! {o - 24},22!', '#d8a94a', 3.4)
         piece(p, ['-760,-36! 0,-38! 0,36! -760,36!'], '#2b2433', '#17131d', 5, (0, -18)); p.lines('-740,-20 -400,-22 -40,-22', 5, '#6d6280'); piece(p, ['-26,-43! 4,-43! 4,41! -26,41!'], '#e2b455', '#a5742c', 4, (0, -16))
         # левая кисть обхватывает устье ножен, большой палец давит на гарду
         for i in range(4): x = -176 + i * 40; piece(p, [tube([(x, -46), (x - 3, 6), (x + 2, 50)], [(0, 20, 20), (.5, 21, 21), (.9, 19, 19), (1, 11, 11)], 20, .4)], '#e0b08e', '#ad7560', 4.4, (4, -10))
@@ -222,7 +222,7 @@ def split_shot(p, f, n):
             if v > 7 and all(abs(t - a) > 2 or abs(x - b) > 60 for a, b in seen): seen.append((t, x)); [W.dust(p, rx + x * rs + o, ry + 6, min(170, 40 + v * 8) * k, n - t - abs(o) / 40, 34, len(seen) + i, .5 + o * .01) for i, (o, k) in enumerate(((-90, .7), (70, .8), (0, 1.)))]
         # Уголёк: сжимается перед ударом, его качает волной, потом он подпрыгивает
         w = math.exp(-(n - HIT - 1) / 5) if n > HIT else 0; j = max(0, math.sin(math.pi * min(max((n - 78) / 9, 0), 1))); sq = keys(n, (0, 1.), (14, .93), (HIT, .9), (HIT + 4, .84), (HIT + 12, 1.02), (HIT + 17, 1.), (74, 1.), (78, .84), (81, 1.1), (87, .88), (91, 1.))
-        run = smooth((n - 60) / 16); ex = 118 + 92 * run - pan; rf = [K.foot((n - 60) / 8 + o, 34, .6, 18) for o in (0, .5)] if 60 <= n < 76 else None; p.oval(ex, GY4 - 34, 62 * (1 - .3 * j), 8, '#4a3a2c', a=.45, blur=4)
+        run = smooth((n - 60) / 16); ex = 118 + 62 * run - pan; rf = [K.foot((n - 60) / 8 + o, 34, .6, 18) for o in (0, .5)] if 60 <= n < 76 else None; p.oval(ex, GY4 - 34, 62 * (1 - .3 * j), 8, '#4a3a2c', a=.45, blur=4)
         K.ember(p, (ex, GY4 - 34 - 44 * j), .64, lean=-13 * w, squash=sq, feet=((rf[0][0] - 8, rf[0][1], rf[0][2] * .5), (rf[1][0] + 8, rf[1][1], rf[1][2] * .5)) if rf else ((-22, 0, 0), (20, 0, 0)), arms=(lerp(18, 60, w) + 120 * smooth((n - 77) / 4), lerp(-14, -50, w) - 120 * smooth((n - 77) / 4)), blink=max(blink(n, 12, 66), keys(n, (HIT - 1, 0.), (HIT, .85), (HIT + 6, .8), (HIT + 9, 0.))), look=(4, -2), mood='stern' if n < HIT else 'wow' if n < 76 else 'happy', pulse=.6 + .4 * math.sin(n * .3))
         P = cut_pose(n); Q, T = cut_soft(); lw = p.lw; p.oval((P['footN'][0] + P['footF'][0]) / 2 * S4 - pan, GY4 - 2, 75 + abs(P['footN'][0] - P['footF'][0]) * .4, 13, '#4a3a2c', a=.5, blur=4)
         if n >= HIT: W.dust(p, 652 * S4 - pan - 10, GY4 - 2, 30, n - HIT, 22, 3)

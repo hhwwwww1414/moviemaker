@@ -123,6 +123,13 @@ class Ridge(unittest.TestCase):
         q = [self.r.sword_at(t) for t in np.arange(19.5, 50, .25)]; a = np.array([s[1] for s in q]); H = np.array([s[0] for s in q])
         self.assertGreaterEqual(np.diff(a[24:]).min(), -1e-6); v = np.hypot(*np.diff(H, axis=0).T); self.assertLess(np.abs(np.diff(v)).max(), 14)
 
+    def test_cutting_edge_leads_the_strike(self):
+        edge, spine = np.array(heroes.EDGE[1]), np.array(heroes.SPINE[1])
+        self.assertGreater(edge[1], heroes.TIP[1] * .5 + 8); self.assertGreater(edge[1], spine[1])          # выпукла сторона лезвия
+        for t in np.arange(34.5, 38.5, .25):
+            (H, a, _), (H2, a2, _) = self.r.sword_at(t), self.r.sword_at(t + .05); v = H2 + heroes.rot(edge, a2) - H - heroes.rot(edge, a)
+            self.assertGreater(v @ heroes.rot(np.array((0., 1.)), a), 0, t)
+
     def test_cut_rock_accelerates_and_rests(self):
         X, c0, hits, *_ = self.r.fall(); v = np.diff(X[:, 0]); s = self.r.SLIP
         self.assertTrue((np.diff(v[s + 1:s + 12]) > 0).all()); self.assertTrue(hits); self.assertLess(np.abs(np.diff(X[-6:], axis=0)).max(), .5)
