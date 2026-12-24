@@ -1,0 +1,30 @@
+{
+  "source": {
+    "width": 1280,
+    "height": 720,
+    "frames": 725,
+    "duration_us": 24218413,
+    "nominal": "30",
+    "average": "21750000/725393",
+    "audio_payload": "4156c6e0492754a055337104a34a839b9a6a3291c5c913042c160642ac9ee5ab"
+  },
+  "render": {
+    "width": 1920,
+    "height": 1080,
+    "frames": 725,
+    "duration_us": 24218413,
+    "nominal": "30",
+    "average": "7250000/242131",
+    "audio_payload": "4156c6e0492754a055337104a34a839b9a6a3291c5c913042c160642ac9ee5ab"
+  },
+  "comparison": {
+    "width": 1920,
+    "height": 540,
+    "frames": 725,
+    "duration_us": 24218413,
+    "nominal": "30",
+    "average": "7250000/242131",
+    "audio_payload": "4156c6e0492754a055337104a34a839b9a6a3291c5c913042c160642ac9ee5ab"
+  },
+  "manual_profile_IoU_frame96": 0.9806666445777145
+}

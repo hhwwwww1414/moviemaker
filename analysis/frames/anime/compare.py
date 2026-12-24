@@ -124,6 +124,37 @@ def compare(src, folder):
         flush=True,
     )
     (folder / "metrics.json").write_text(json.dumps(report, indent=2))
+    side_by_side(src, folder)
+
+
+def side_by_side(src, folder):
+    """Preserve variable PTS while signalling nominal 30fps in the encoder."""
+    silent = folder / "pair-silent.mp4"
+    with (
+        av.open(str(src)) as left,
+        av.open(str(folder / "visual.mp4")) as right,
+        av.open(str(silent), "w", options={"video_track_timescale": "90000"}) as out,
+    ):
+        video = out.add_stream("libx264", rate=30)
+        video.width = 1920
+        video.height = 540
+        video.pix_fmt = "yuv420p"
+        video.codec_context.time_base = left.streams.video[0].time_base
+        video.options = {"crf": "17", "preset": "veryfast", "bf": "0"}
+        for ref, art in zip(left.decode(video=0), right.decode(video=0), strict=True):
+            pair = np.hstack(
+                [
+                    pic.to_ndarray(format="bgr24", width=960, height=540)
+                    for pic in (ref, art)
+                ]
+            )
+            frame = av.VideoFrame.from_ndarray(pair, format="bgr24")
+            frame.pts = ref.pts
+            frame.time_base = ref.time_base
+            for packet in video.encode(frame):
+                out.mux(packet)
+        for packet in video.encode():
+            out.mux(packet)
     subprocess.run(
         [
             imageio_ffmpeg.get_ffmpeg_exe(),
@@ -131,35 +162,22 @@ def compare(src, folder):
             "-loglevel",
             "error",
             "-i",
-            src,
+            str(silent),
             "-i",
-            str(out),
-            "-filter_complex",
-            "[0:v]scale=960:540[a];[1:v]scale=960:540[b];[a][b]hstack=inputs=2[v]",
+            str(src),
             "-map",
-            "[v]",
+            "0:v:0",
             "-map",
-            "0:a:0",
-            "-c:a",
+            "1:a:0",
+            "-c",
             "copy",
-            "-c:v",
-            "libx264",
-            "-preset",
-            "veryfast",
-            "-crf",
-            "17",
-            "-r",
-            "30",
-            "-bf",
-            "0",
-            "-fps_mode",
-            "passthrough",
-            "-enc_time_base",
-            "1:90000",
+            "-movflags",
+            "+faststart",
             str(folder / "comparison.mp4"),
         ],
         check=True,
     )
+    silent.unlink()
 
 
 if __name__ == "__main__":
