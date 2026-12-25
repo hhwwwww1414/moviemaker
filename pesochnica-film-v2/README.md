@@ -1,5 +1,7 @@
 # «Песочница», новая рисовка
 
+Утверждённый образ Веры закреплён в [CLAUDE.md](CLAUDE.md). [Эталонные кадры](frames/vera-row2/collage.jpg). Ранее экспортированные MP4 и контактные листы показывают предыдущие версии.
+
 Рисованный 2D-стиль, всё из кода (Python + skia), кадр 1080×1920, 30 к/с. Прежняя 3D-версия сериала лежит в `../pesochnica-film`.
 
 Отрывок «Он ещё там», 11,6 с: `python risovka/film.py` → `out/otryvok-on-eshchyo-tam-vera.mp4`.
@@ -21,4 +23,4 @@
 
 Сцены с обновлённой Верой: `python risovka/scenes.py` → `out/on-eshchyo-tam-novaya-vera.mp4` и шесть отдельных файлов в `out/sceny/`.
 Монтаж на 10 секунд: `python risovka/clip10.py` → `out/on-eshchyo-tam-10s.mp4`.
-Контактный лист: `python risovka/scenes.py --sheet 30 80 196 325` → `frames/sceny.jpg`. Вырез топа для фильма задан в `scenes.py`, остальное берётся из `vera.py`.
+Контактный лист: `python risovka/scenes.py --sheet 30 80 196 325` → `frames/sceny.jpg`. Все три варианта монтажа используют одну модель Веры из `risovka/vera.py`.
